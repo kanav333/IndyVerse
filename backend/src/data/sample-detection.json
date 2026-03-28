@@ -1,0 +1,12 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-27T18:22:10",
+  "location": {
+    "lat": 39.7684,
+    "lng": -86.1581
+  },
+  "event_type": "possible_fall",
+  "confidence": 0.88,
+  "audio_distress": true,
+  "motionless_duration": 7
+}

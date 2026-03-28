@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Eskenazi Hospital Emergency Department",
+    "type": "trauma_er",
+    "trauma_level": 1,
+    "accepts_emergency": true,
+    "lat": 39.7777,
+    "lng": -86.1831
+  },
+  {
+    "name": "IU Health Methodist Hospital ER",
+    "type": "general_er",
+    "trauma_level": 2,
+    "accepts_emergency": true,
+    "lat": 39.7767,
+    "lng": -86.1456
+  },
+  {
+    "name": "Riley Hospital for Children Emergency",
+    "type": "pediatric_er",
+    "trauma_level": 1,
+    "accepts_emergency": true,
+    "lat": 39.7742,
+    "lng": -86.1847
+  },
+  {
+    "name": "Community Fairbanks Immediate Care Center",
+    "type": "urgent_care",
+    "trauma_level": null,
+    "accepts_emergency": false,
+    "lat": 39.791,
+    "lng": -86.17
+  }
+]

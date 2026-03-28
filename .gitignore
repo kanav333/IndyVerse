@@ -26,3 +26,6 @@ venv/
 # Logs
 *.log
 npm-debug.log*
+
+# Generated voice clips (ElevenLabs)
+backend/public/voice/*.mp3
