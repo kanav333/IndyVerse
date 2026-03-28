@@ -1,0 +1,56 @@
+[
+  {
+    "incident_id": "inc_20260328_001",
+    "type": "medical_collapse",
+    "summary": "High-priority medical collapse reported near Monument Circle with the subject remaining down on the sidewalk.",
+    "severity": "high",
+    "confidence": 0.94,
+    "status": "awaiting_review",
+    "recommended_responders": ["EMS"],
+    "recommended_destination": "",
+    "eta_minutes": 0,
+    "location": {
+      "lat": 39.7684,
+      "lng": -86.1581,
+      "address": "1 Monument Cir, Indianapolis, IN 46204"
+    },
+    "timestamp": "2026-03-28T18:22:10Z",
+    "source": "cam_monument_circle_01"
+  },
+  {
+    "incident_id": "inc_20260328_002",
+    "type": "person_down",
+    "summary": "Person-down case detected near a roadway shoulder on N Meridian St with moderate confidence and no confirmed collision evidence.",
+    "severity": "medium",
+    "confidence": 0.82,
+    "status": "awaiting_review",
+    "recommended_responders": ["EMS", "Police"],
+    "recommended_destination": "",
+    "eta_minutes": 0,
+    "location": {
+      "lat": 39.7911,
+      "lng": -86.1589,
+      "address": "1800 N Meridian St, Indianapolis, IN 46202"
+    },
+    "timestamp": "2026-03-28T18:27:45Z",
+    "source": "cam_meridian_roadway_02"
+  },
+  {
+    "incident_id": "inc_20260328_003",
+    "type": "possible_altercation",
+    "summary": "Possible altercation flagged near Mass Ave with unclear injury status and further operator review needed.",
+    "severity": "medium",
+    "confidence": 0.71,
+    "status": "awaiting_review",
+    "recommended_responders": ["Police", "EMS"],
+    "recommended_destination": "",
+    "eta_minutes": 0,
+    "location": {
+      "lat": 39.7737,
+      "lng": -86.1467,
+      "address": "750 Massachusetts Ave, Indianapolis, IN 46204"
+    },
+    "timestamp": "2026-03-28T18:31:05Z",
+    "source": "cam_mass_ave_03"
+  }
+]

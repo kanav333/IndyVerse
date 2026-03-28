@@ -1,0 +1,34 @@
+[
+  {
+    "camera_id": "cam_monument_circle_01",
+    "name": "Monument Circle Camera",
+    "lat": 39.7684,
+    "lng": -86.1581,
+    "address": "1 Monument Cir, Indianapolis, IN 46204",
+    "zone": "Downtown"
+  },
+  {
+    "camera_id": "cam_meridian_roadway_02",
+    "name": "Meridian St Roadway Camera",
+    "lat": 39.7911,
+    "lng": -86.1589,
+    "address": "1800 N Meridian St, Indianapolis, IN 46202",
+    "zone": "Near Northside"
+  },
+  {
+    "camera_id": "cam_mass_ave_03",
+    "name": "Mass Ave Public Safety Camera",
+    "lat": 39.7737,
+    "lng": -86.1467,
+    "address": "750 Massachusetts Ave, Indianapolis, IN 46204",
+    "zone": "Mass Ave"
+  },
+  {
+    "camera_id": "cam_fountain_square_04",
+    "name": "Fountain Square Camera",
+    "lat": 39.7528,
+    "lng": -86.1395,
+    "address": "1105 Prospect St, Indianapolis, IN 46203",
+    "zone": "Fountain Square"
+  }
+]

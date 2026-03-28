@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Eskenazi Hospital",
+    "lat": 39.7779,
+    "lng": -86.1813,
+    "type": "ER",
+    "traumaLevel": "Level I Trauma Center",
+    "address": "720 Eskenazi Ave, Indianapolis, IN 46202"
+  },
+  {
+    "name": "IU Health Methodist Hospital",
+    "lat": 39.7908,
+    "lng": -86.1649,
+    "type": "ER",
+    "traumaLevel": "N/A",
+    "address": "1701 N Senate Ave, Indianapolis, IN 46202"
+  },
+  {
+    "name": "Riley Hospital for Children",
+    "lat": 39.7774,
+    "lng": -86.1764,
+    "type": "ER",
+    "traumaLevel": "Pediatric Specialty",
+    "address": "705 Riley Hospital Dr, Indianapolis, IN 46202"
+  },
+  {
+    "name": "Community Hospital East",
+    "lat": 39.7872,
+    "lng": -86.0719,
+    "type": "ER",
+    "traumaLevel": "N/A",
+    "address": "1500 N Ritter Ave, Indianapolis, IN 46219"
+  },
+  {
+    "name": "Community Hospital North",
+    "lat": 39.9031,
+    "lng": -86.0425,
+    "type": "ER",
+    "traumaLevel": "N/A",
+    "address": "7150 Clearvista Dr, Indianapolis, IN 46256"
+  },
+  {
+    "name": "Franciscan Health Indianapolis",
+    "lat": 39.6483,
+    "lng": -86.0828,
+    "type": "ER",
+    "traumaLevel": "N/A",
+    "address": "8111 S Emerson Ave, Indianapolis, IN 46237"
+  },
+  {
+    "name": "Ascension St. Vincent Indianapolis",
+    "lat": 39.9115,
+    "lng": -86.1938,
+    "type": "ER",
+    "traumaLevel": "Level II Trauma Center",
+    "address": "2001 W 86th St, Indianapolis, IN 46260"
+  }
+]
