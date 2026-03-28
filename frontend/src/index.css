@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Calmer operational dark — reduced contrast, easier long-session viewing */
+  --color-iv-bg: #0c0e12;
+  --color-iv-bg-mid: #101318;
+  --color-iv-surface: #141820;
+  --color-iv-elevated: #1a1f2a;
+  --color-iv-elevated-hover: #222833;
+  --color-iv-border: rgba(255, 255, 255, 0.08);
+  --color-iv-border-subtle: rgba(255, 255, 255, 0.045);
+  --color-iv-muted: #8b95a8;
+  --color-iv-dim: #5c6575;
+  --color-iv-text: #e8eaef;
+  --color-iv-accent: #5b8def;
+  --color-iv-accent-dim: rgba(91, 141, 239, 0.22);
+  --color-sev-high: #e89393;
+  --color-sev-high-bg: rgba(232, 147, 147, 0.09);
+  --color-sev-med: #e4a574;
+  --color-sev-med-bg: rgba(228, 165, 116, 0.09);
+  --color-sev-low: #d4c77a;
+  --color-sev-low-bg: rgba(212, 199, 122, 0.08);
+  --color-online: #7dce98;
+  --radius-card: 1rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-iv-bg);
+  color: var(--color-iv-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Static foundation — strong layered base beneath all floating orbs */
+.ambient-bg-base {
+  background-color: var(--color-iv-bg);
+  background-image:
+    radial-gradient(ellipse 140% 90% at 50% -8%, rgba(36, 62, 116, 0.42), transparent 58%),
+    radial-gradient(ellipse 110% 65% at 105% -5%, rgba(26, 46, 82, 0.56), transparent 54%),
+    radial-gradient(ellipse 90% 60% at -5% 105%, rgba(22, 42, 74, 0.44), transparent 56%),
+    radial-gradient(ellipse 80% 50% at 50% 110%, rgba(28, 50, 92, 0.36), transparent 52%),
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(24, 44, 82, 0.2), transparent 60%);
+}
+
+/*
+ * Slow parallax-style drift — each orb on its own curve so they
+ * never sync.  Movement is perceptible but takes 2+ minutes per cycle.
+ */
+@keyframes ambient-float-a {
+  0%   { transform: translate3d(-5%, -3.5%, 0) scale(1); }
+  100% { transform: translate3d(5%, 4%, 0) scale(1.09); }
+}
+
+@keyframes ambient-float-b {
+  0%   { transform: translate3d(4.5%, 3.5%, 0) scale(1.07); }
+  100% { transform: translate3d(-4.5%, -3%, 0) scale(1); }
+}
+
+@keyframes ambient-float-c {
+  0%   { transform: translate3d(3%, -4%, 0) scale(1.02); }
+  100% { transform: translate3d(-3.5%, 3.5%, 0) scale(1.08); }
+}
+
+@keyframes ambient-float-d {
+  0%   { transform: translate3d(-3.5%, 2.5%, 0) scale(1); }
+  100% { transform: translate3d(3%, -3%, 0) scale(1.07); }
+}
+
+@keyframes ambient-float-e {
+  0%   { transform: translate3d(2%, 4%, 0) scale(1.04); }
+  100% { transform: translate3d(-3.5%, -3%, 0) scale(1); }
+}
+
+@keyframes ambient-float-f {
+  0%   { transform: translate3d(-2.5%, -2%, 0) scale(1); }
+  100% { transform: translate3d(4%, 3.2%, 0) scale(1.06); }
+}
+
+@keyframes ambient-float-g {
+  0%   { transform: translate3d(3%, -1.5%, 0) scale(1.02); }
+  100% { transform: translate3d(-2.5%, 3%, 0) scale(1); }
+}
+
+@keyframes ambient-breathe {
+  0%   { opacity: 0.6; transform: translate3d(0, 0, 0) scale(1); }
+  50%  { opacity: 1; transform: translate3d(1.5%, -1%, 0) scale(1.05); }
+  100% { opacity: 0.6; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes ambient-sheen {
+  0%   { background-position: 5% 12%; }
+  100% { background-position: 95% 88%; }
+}
+
+.ambient-float-a { animation: ambient-float-a 118s ease-in-out infinite alternate; }
+.ambient-float-b { animation: ambient-float-b 152s ease-in-out infinite alternate; }
+.ambient-float-c { animation: ambient-float-c 136s ease-in-out infinite alternate; }
+.ambient-float-d { animation: ambient-float-d 174s ease-in-out infinite alternate; }
+.ambient-float-e { animation: ambient-float-e 148s ease-in-out infinite alternate; }
+.ambient-float-f { animation: ambient-float-f 192s ease-in-out infinite alternate; }
+.ambient-float-g { animation: ambient-float-g 162s ease-in-out infinite alternate; }
+.ambient-breathe { animation: ambient-breathe 80s ease-in-out infinite; }
+.ambient-sheen-layer { animation: ambient-sheen 145s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-float-a,
+  .ambient-float-b,
+  .ambient-float-c,
+  .ambient-float-d,
+  .ambient-float-e,
+  .ambient-float-f,
+  .ambient-float-g,
+  .ambient-breathe,
+  .ambient-sheen-layer {
+    animation: none !important;
+  }
+}
