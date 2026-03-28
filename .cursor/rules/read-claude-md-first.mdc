@@ -1,0 +1,16 @@
+---
+description: Read CLAUDE.md before writing or editing code in this repo
+alwaysApply: true
+---
+
+# Project context gate
+
+Before generating code, proposing architectural changes, or editing project files in this workspace:
+
+1. **Read** the project root file `CLAUDE.md` (same content may exist as `claude.md` on case-insensitive filesystems).
+2. **Align** with its scope, tech stack, module boundaries, contracts, and out-of-scope items.
+3. **Only then** implement or modify code.
+
+If `CLAUDE.md` is missing or unreadable, say so and ask how to proceed rather than guessing product decisions.
+
+This applies to every task unless the user explicitly says the change is unrelated to IndyVerse Response / exempt from the doc.
