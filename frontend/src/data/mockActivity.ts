@@ -1,0 +1,57 @@
+import type { ActivityEntry } from '../types/incident'
+
+export const mockActivity: ActivityEntry[] = [
+  {
+    id: 'act-1',
+    incidentId: 'INC-2024-0846',
+    typeLabel: 'Person Down',
+    severity: 'high',
+    status: 'responding',
+    destination: 'Community East ER',
+    time: '2026-03-28T20:27:00.000Z',
+  },
+  {
+    id: 'act-2',
+    incidentId: 'INC-2024-0844',
+    typeLabel: 'Distress Audio Only',
+    severity: 'medium',
+    status: 'active',
+    destination: 'Eskenazi ER',
+    time: '2026-03-28T20:02:18.000Z',
+  },
+  {
+    id: 'act-3',
+    incidentId: 'INC-2024-0842',
+    typeLabel: 'Medical Collapse',
+    severity: 'high',
+    status: 'active',
+    destination: 'IU Methodist ER',
+    time: '2026-03-28T19:42:03.000Z',
+  },
+  {
+    id: 'act-4',
+    incidentId: 'INC-2024-0845',
+    typeLabel: 'Possible Altercation',
+    severity: 'high',
+    status: 'active',
+    destination: 'IU Methodist ER',
+    time: '2026-03-28T19:31:09.000Z',
+  },
+  {
+    id: 'act-5',
+    incidentId: 'INC-2024-0840',
+    typeLabel: 'Possible Fall',
+    severity: 'low',
+    status: 'false_positive',
+    destination: 'Urgent Care (mock)',
+    time: '2026-03-28T18:05:51.000Z',
+  },
+  {
+    id: 'act-6',
+    typeLabel: 'System',
+    severity: 'low',
+    status: 'resolved',
+    destination: '—',
+    time: '2026-03-28T10:00:00.000Z',
+  },
+]
