@@ -1,0 +1,8 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-28T20:51:44.247Z",
+  "event_type": "crowd_disturbance",
+  "confidence": 0.88,
+  "audio_distress": false,
+  "summary": "Crowd disturbance detected. Multiple people in agitated state."
+}

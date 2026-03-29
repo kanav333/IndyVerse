@@ -1,0 +1,7 @@
+video_id,true_label,predicted_label,safe_confidence,danger_confidence,correct
+safe_normal_activity_normal_activity_01,safe,safe,0.7134255,0.28657448,True
+danger_distress_audio_event_IMG_1026,danger,danger,0.013373356,0.9866267,True
+danger_possible_fight_IMG_1006,danger,danger,0.006848242,0.9931518,True
+safe_normal_activity_normal_activity_04,safe,safe,0.6829208,0.3170792,True
+danger_crowd_distrubance_IMG_1014,danger,danger,0.4903454,0.5096546,True
+danger_verbal_distress_or_conflict_IMG_1004,danger,danger,0.014979276,0.98502076,True

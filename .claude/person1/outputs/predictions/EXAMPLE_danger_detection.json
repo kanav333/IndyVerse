@@ -1,0 +1,8 @@
+{
+  "camera_id": "demo_camera",
+  "timestamp": "2026-03-28T23:30:00.000Z",
+  "event_type": "normal_activity",
+  "confidence": 0.89,
+  "audio_distress": true,
+  "summary": "Normal activity detected. No emergency indicators present. Audio distress also detected."
+}

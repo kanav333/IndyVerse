@@ -26,3 +26,8 @@ venv/
 # Logs
 *.log
 npm-debug.log*
+
+# Person1 — captured frames (keep folder, ignore JPEGs)
+person1/backend/uploads/*.jpg
+person1/backend/uploads/*.jpeg
+person1/backend/uploads/*.png

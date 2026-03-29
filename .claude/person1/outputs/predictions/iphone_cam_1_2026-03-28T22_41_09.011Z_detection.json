@@ -1,0 +1,14 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-28T22:41:09.011Z",
+  "event_type": "normal_activity",
+  "confidence": 0.88,
+  "audio_distress": false,
+  "model_version": "cv_yolo_mediapipe_v1",
+  "cv_analysis": {
+    "people_detected": 2,
+    "motion_intensity": 0,
+    "detection_method": "computer_vision"
+  },
+  "summary": "Normal activity detected. No emergency indicators present. (2 person(s) with normal posture and motion (motion=0.0))"
+}

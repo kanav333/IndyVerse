@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>IndyVerse — Mobile Camera</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>IndyVerse camera</h1>
+        <p class="status" id="status" data-state="ready">Ready</p>
+        <p class="api-hint" id="apiHint"></p>
+      </header>
+      <div class="preview-wrap">
+        <video id="preview" playsinline autoplay muted></video>
+        <canvas id="capture" aria-hidden="true"></canvas>
+      </div>
+      <footer class="app__footer">
+        <div class="btn-row">
+          <button type="button" id="btnStart" class="btn btn--primary">Start Sending</button>
+          <button type="button" id="btnStop" class="btn btn--stop" disabled>Stop Sending</button>
+        </div>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

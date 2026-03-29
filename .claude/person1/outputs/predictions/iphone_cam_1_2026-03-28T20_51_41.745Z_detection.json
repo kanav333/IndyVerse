@@ -1,0 +1,8 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-28T20:51:41.745Z",
+  "event_type": "possible_fight",
+  "confidence": 0.84,
+  "audio_distress": true,
+  "summary": "Possible physical altercation detected. Elevated motion and contact patterns observed. Audio distress also detected."
+}
