@@ -23,6 +23,8 @@ export function backendStatusToUi(status: string): UiStatus {
       return "escalated";
     case "closed":
       return "resolved";
+    case "monitoring":
+      return "monitoring";
     default:
       return "active";
   }

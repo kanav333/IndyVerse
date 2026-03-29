@@ -1,0 +1,81 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T17:26:10.459Z",
+  "event_type": "possible_fight",
+  "confidence": 0.715,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 4,
+    "motion_intensity": 65.72,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 1
+  },
+  "summary": "[MEDIUM] Possible Fight — confidence 82%\n  • high motion detected (motion=65.7/100, score=1.00)\n  • 4 people detected\n  • CV: People bounding boxes overlap with motion (motion=65.7) (posture_score=0.82)\n  • Gemini: \"Four people are engaged in normal activities on a street.\" (gemini_score=0.00)\n  • → final_score=0.646  class=MEDIUM",
+  "severity": "medium",
+  "is_danger": true,
+  "final_class": "MEDIUM",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.82,
+    "gemini_score": 0,
+    "final_score": 0.646,
+    "strategy_a": "MEDIUM",
+    "strategy_b": "MEDIUM",
+    "final_class": "MEDIUM"
+  },
+  "reason_chain": [
+    "high motion detected (motion=65.7/100, score=1.00)",
+    "4 people detected",
+    "CV: People bounding boxes overlap with motion (motion=65.7) (posture_score=0.82)",
+    "Gemini: \"Four people are engaged in normal activities on a street.\" (gemini_score=0.00)",
+    "→ final_score=0.646  class=MEDIUM"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "Four people are engaged in normal activities on a street.",
+    "reason": "The individuals appear to be walking and interacting without signs of distress or aggression.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "Four people are engaged in normal activities on a street. — The individuals appear to be walking and interacting without signs of distress or aggression.",
+  "keyword_labels": [
+    {
+      "keyword": "distress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "aggress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "walking",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "normal",
+      "delta": -0.1,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": 0.2,
+  "raw_confidence": 0.82,
+  "smoother": {
+    "frame_count": 74,
+    "window_size": 4,
+    "avg_confidence": 0.715,
+    "raw_confidence": 0.82,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "fight",
+    "cooldown_remaining_s": 0,
+    "alert_allowed": true,
+    "suppressed_reason": null
+  }
+}

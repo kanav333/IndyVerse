@@ -1,0 +1,15 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "env": {
+    "VITE_API_BASE_URL": {
+      "description": "Backend API URL (Render deployed backend)",
+      "required": true
+    },
+    "VITE_PERSON1_URL": {
+      "description": "Person1 inference service URL (local machine)",
+      "required": true
+    }
+  }
+}

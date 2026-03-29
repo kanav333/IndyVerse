@@ -6,6 +6,7 @@ import {
   List,
   Settings,
   Shield,
+  Trash2,
   Video,
   Wifi,
 } from "lucide-react";
@@ -17,12 +18,28 @@ import { cn } from "../lib/utils";
 export function Header() {
   const loc = useLocation();
   const [now, setNow] = useState(() => new Date());
-  const { socketConnected } = useIncidents();
+  const { socketConnected, clearSession } = useIncidents();
+  const [isClearing, setIsClearing] = useState(false);
 
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(t);
   }, []);
+
+  const handleClearSession = async () => {
+    if (!window.confirm("Clear all incidents and clips from this session? This cannot be undone.")) {
+      return;
+    }
+    setIsClearing(true);
+    try {
+      await clearSession();
+    } catch (e) {
+      console.error("Failed to clear session:", e);
+      alert("Failed to clear session. Please try again.");
+    } finally {
+      setIsClearing(false);
+    }
+  };
 
   return (
     <header className="h-16 bg-card border-b border-border px-6 flex items-center justify-between gap-4">
@@ -91,6 +108,16 @@ export function Header() {
         >
           <Bell className="h-5 w-5 text-muted-foreground" />
           <span className="absolute top-1 right-1 h-2 w-2 bg-severity-critical rounded-full" />
+        </button>
+        <button
+          type="button"
+          disabled={isClearing}
+          onClick={handleClearSession}
+          className="p-2 rounded-lg hover:bg-destructive/10 transition-colors disabled:opacity-50"
+          aria-label="Clear session"
+          title="Clear all incidents and clips from this session"
+        >
+          <Trash2 className="h-5 w-5 text-destructive" />
         </button>
         <button
           type="button"

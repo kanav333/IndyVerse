@@ -27,8 +27,8 @@
       </footer>
     </main>
     <!--
-      WebRTC (main.bundle.mjs) needs UDP to the Mac — ngrok only tunnels HTTP, so it cannot carry WebRTC media.
-      HTTPS / known tunnel hostnames → JPEG mode (app.js). LAN http://192.168.x.x:3002 → WebRTC.
+      Default to JPEG mode for reliability on iPhone demos (including when screen recording is active).
+      WebRTC remains available via explicit query override: ?mode=webrtc
       Override: ?mode=jpeg | ?mode=webrtc
     -->
     <script>
@@ -55,8 +55,10 @@
           loadClassic("app.js");
           return;
         }
+        // Reliability-first default:
+        // Even on private LAN, prefer JPEG unless user explicitly requests WebRTC.
         if (location.protocol === "http:" && isPrivateLan(host)) {
-          loadModule("main.bundle.mjs");
+          loadClassic("app.js");
           return;
         }
         loadClassic("app.js");

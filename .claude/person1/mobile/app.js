@@ -183,6 +183,8 @@ let stream = null;
 let sendTimer = null;
 /** @type {boolean} */
 let posting = false;
+/** @type {boolean} */
+let startInFlight = false;
 /** @type {SmoothVideoRecorder | null} */
 let smoothRecorder = null;
 /** @type {WebSocket | null} */
@@ -432,68 +434,77 @@ function stopSending() {
  * iOS Safari: getUserMedia must be triggered synchronously in the click handler — no `async`
  * handler and no `await` before getUserMedia, or the permission prompt never appears.
  */
-btnStart.addEventListener(
-  "click",
-  () => {
-    if (btnStart.disabled) return;
+function startFromUserGesture() {
+  if (btnStart.disabled || startInFlight) return;
+  startInFlight = true;
 
-    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
-      setStatus("failed", "Camera unavailable — open this page in Safari (not in-app browser).");
-      return;
-    }
-
-    btnStart.disabled = true;
-    btnStop.disabled = true;
-    setStatus("sending", "Allow camera…");
-
-    const constraints = {
-      video: {
-        facingMode: { ideal: "environment" },
-        width: { ideal: 1280 },
-        height: { ideal: 720 },
-      },
-      audio: false,
-    };
-
-    navigator.mediaDevices
-      .getUserMedia(constraints)
-      .catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: false }))
-      .then((s) => {
-        stream = s;
-        preview.srcObject = stream;
-        preview.muted = true;
-        preview.setAttribute("playsinline", "");
-        preview.setAttribute("webkit-playsinline", "");
-        return waitPreviewReady();
-      })
-      .then(() => {
-        const w = preview.videoWidth;
-        const h = preview.videoHeight;
-        if (w && h) {
-          canvas.width = w;
-          canvas.height = h;
-        }
-        setStatus("sending", "Checking API…");
-        return pingBackend();
-      })
-      .then(() => {
-        smoothRecorder = new SmoothVideoRecorder(stream);
-        if (!smoothRecorder.start()) {
-          smoothRecorder = null;
-        }
-        connectDangerWebSocket();
-        setStatus("connected", "Connected");
-        startSending();
-      })
-      .catch((e) => {
-        console.error(e);
-        releaseCamera();
-        setStatus("failed", explainCamError(e));
-        btnStart.disabled = false;
-        btnStop.disabled = true;
-      });
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+    setStatus("failed", "Camera unavailable — open this page in Safari (not in-app browser).");
+    startInFlight = false;
+    return;
   }
-);
+
+  btnStart.disabled = true;
+  btnStop.disabled = true;
+  setStatus("sending", "Allow camera…");
+
+  const constraints = {
+    video: {
+      facingMode: { ideal: "environment" },
+      width: { ideal: 1280 },
+      height: { ideal: 720 },
+    },
+    audio: false,
+  };
+
+  navigator.mediaDevices
+    .getUserMedia(constraints)
+    .catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: false }))
+    .then((s) => {
+      stream = s;
+      preview.srcObject = stream;
+      preview.muted = true;
+      preview.setAttribute("playsinline", "");
+      preview.setAttribute("webkit-playsinline", "");
+      return waitPreviewReady();
+    })
+    .then(() => {
+      const w = preview.videoWidth;
+      const h = preview.videoHeight;
+      if (w && h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      setStatus("sending", "Checking API…");
+      return pingBackend();
+    })
+    .then(() => {
+      smoothRecorder = new SmoothVideoRecorder(stream);
+      if (!smoothRecorder.start()) {
+        smoothRecorder = null;
+      }
+      connectDangerWebSocket();
+      setStatus("connected", "Connected");
+      startSending();
+    })
+    .catch((e) => {
+      console.error(e);
+      releaseCamera();
+      setStatus("failed", explainCamError(e));
+      btnStart.disabled = false;
+      btnStop.disabled = true;
+    })
+    .finally(() => {
+      startInFlight = false;
+    });
+}
+
+btnStart.addEventListener("click", startFromUserGesture);
+// Some iOS contexts swallow click but still fire touchend.
+btnStart.addEventListener("touchend", (ev) => {
+  ev.preventDefault();
+  startFromUserGesture();
+}, { passive: false });
 
 btnStop.addEventListener("click", () => {
   if (smoothRecorder) {
@@ -503,3 +514,16 @@ btnStop.addEventListener("click", () => {
   disconnectDangerWebSocket();
   stopSending();
 });
+
+// Startup diagnostics: confirms whether ngrok/LAN API is reachable before tapping Start.
+void pingBackend()
+  .then(() => {
+    if (statusEl.dataset.state === "ready") {
+      setStatus("connected", "API reachable — tap Start Sending");
+    }
+  })
+  .catch(() => {
+    if (statusEl.dataset.state === "ready") {
+      setStatus("failed", `API unreachable at ${BACKEND_URL} — check ngrok/backend`);
+    }
+  });

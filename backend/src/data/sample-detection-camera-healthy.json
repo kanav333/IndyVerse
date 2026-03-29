@@ -1,0 +1,14 @@
+{
+  "camera_id": "CAM-DEMO-01",
+  "timestamp": "2026-03-29T21:15:00Z",
+  "location": {
+    "lat": 39.7684,
+    "lng": -86.1581
+  },
+  "safety": "safe",
+  "event_type": "camera_healthy",
+  "confidence": 1.0,
+  "audio_distress": false,
+  "summary": "Camera stream active and monitoring. No incidents detected.",
+  "reason": "Live video feed connected and processing normally."
+}

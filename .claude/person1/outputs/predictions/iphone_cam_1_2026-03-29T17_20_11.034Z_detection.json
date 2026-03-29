@@ -1,0 +1,82 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T17:20:11.034Z",
+  "event_type": "person_down_with_bystander_attention",
+  "confidence": 0.739,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 2,
+    "motion_intensity": 100,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 2
+  },
+  "summary": "[HIGH] Person Down With Bystander Attention — confidence 88%\n  • high motion detected (motion=100.0/100, score=1.00)\n  • 2 people detected\n  • CV: Person bounding box is horizontal (w/h=1.44) — likely lying down (posture_score=0.88)\n  • Gemini: \"Two people are engaged in a normal activity near a desk.\" (gemini_score=0.00)\n  • → final_score=0.664  class=HIGH",
+  "motionless_duration": 6,
+  "severity": "high",
+  "is_danger": true,
+  "final_class": "HIGH",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.88,
+    "gemini_score": 0,
+    "final_score": 0.664,
+    "strategy_a": "HIGH",
+    "strategy_b": "MEDIUM",
+    "final_class": "HIGH"
+  },
+  "reason_chain": [
+    "high motion detected (motion=100.0/100, score=1.00)",
+    "2 people detected",
+    "CV: Person bounding box is horizontal (w/h=1.44) — likely lying down (posture_score=0.88)",
+    "Gemini: \"Two people are engaged in a normal activity near a desk.\" (gemini_score=0.00)",
+    "→ final_score=0.664  class=HIGH"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "Two people are engaged in a normal activity near a desk.",
+    "reason": "The individuals appear to be standing and interacting without signs of distress or aggression.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "Two people are engaged in a normal activity near a desk. — The individuals appear to be standing and interacting without signs of distress or aggression.",
+  "keyword_labels": [
+    {
+      "keyword": "distress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "aggress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "standing",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "normal",
+      "delta": -0.1,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": 0.2,
+  "raw_confidence": 0.88,
+  "smoother": {
+    "frame_count": 72,
+    "window_size": 4,
+    "avg_confidence": 0.739,
+    "raw_confidence": 0.88,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "medical",
+    "cooldown_remaining_s": 18.7,
+    "alert_allowed": false,
+    "suppressed_reason": "cooldown_medical_19s"
+  }
+}

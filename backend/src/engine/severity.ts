@@ -18,8 +18,25 @@ export function computeSeverity(d: DetectionEvent): IncidentSeverity {
   const { confidence, motionless_duration, audio_distress, event_type } = d;
   const et = String(event_type);
 
+  // Camera health checks are always low severity (monitoring, not emergency)
+  if (et === "camera_healthy") {
+    return "low";
+  }
+
   if (et === "collapse_with_bystander_distress") {
     return confidence >= 0.35 ? "critical" : "medium";
+  }
+
+  // ── Fight with distress audio (explicit handling) ──────────────────────────
+  if (et === "fight_with_distress_audio") {
+    // Physical altercation + audio distress + person down → critical
+    if (audio_distress && motionless_duration >= 3 && confidence >= 0.85) return "critical";
+    // Physical altercation + audio distress → high
+    if (audio_distress && confidence >= 0.75) return "high";
+    // Physical altercation only → medium to high
+    if (confidence >= 0.8) return "high";
+    if (confidence >= 0.6) return "medium";
+    return "low";
   }
 
   if (et === "possible_fight" || et === "possible_altercation") {

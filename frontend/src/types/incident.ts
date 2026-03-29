@@ -6,7 +6,8 @@ export type IncidentStatus =
   | "confirmed"
   | "false_positive"
   | "escalated"
-  | "closed";
+  | "closed"
+  | "monitoring";
 
 export interface IncidentLocation {
   lat: number;
@@ -47,7 +48,7 @@ export interface IncidentCard {
 
 export type UiSeverity = "critical" | "high" | "medium" | "low";
 
-export type UiStatus = "active" | "responding" | "resolved" | "false-positive" | "escalated";
+export type UiStatus = "active" | "responding" | "resolved" | "false-positive" | "escalated" | "monitoring";
 
 export interface DashboardIncident {
   id: string;

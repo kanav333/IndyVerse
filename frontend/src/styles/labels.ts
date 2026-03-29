@@ -59,6 +59,11 @@ export const statusStyles: Record<
     text: "text-severity-critical",
     label: "ESCALATED",
   },
+  monitoring: {
+    bg: "bg-severity-low/20",
+    text: "text-severity-low",
+    label: "MONITORING",
+  },
 };
 
 export function formatTime(d: Date) {

@@ -24,7 +24,7 @@ const incidentSchema = new mongoose.Schema(
     confidence: { type: Number, required: true },
     status: {
       type: String,
-      enum: ["awaiting_review", "confirmed", "false_positive", "escalated", "closed"],
+      enum: ["awaiting_review", "confirmed", "false_positive", "escalated", "closed", "monitoring"],
       default: "awaiting_review",
     },
     recommended_responders: { type: [String], default: [] },

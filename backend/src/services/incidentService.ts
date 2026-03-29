@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import type { Server as IoServer } from "socket.io";
 import { dangerConfidenceMin, dedupWindowMs } from "../config/detectionPolicy.js";
@@ -94,12 +94,15 @@ export function createIncidentService(io: IoServer) {
     const isLegacy = d.safety === undefined;
     const treatAsDanger = isLegacy || d.safety === "danger";
 
-    if (!treatAsDanger) {
+    // Allow camera_healthy events regardless of safety field (they're not emergencies)
+    const isCameraHealthy = d.event_type === "camera_healthy";
+
+    if (!treatAsDanger && !isCameraHealthy) {
       log.info("Detection ignored (safety)", { camera_id: d.camera_id, safety: d.safety });
       return { ignored: true, reason: "safety_safe" };
     }
 
-    if (d.confidence < dangerConfidenceMin()) {
+    if (d.confidence < dangerConfidenceMin() && !isCameraHealthy) {
       log.info("Detection ignored (confidence below threshold)", {
         camera_id: d.camera_id,
         confidence: d.confidence,
@@ -145,10 +148,15 @@ export function createIncidentService(io: IoServer) {
 
     const base = detectionToIncidentPayload(d);
 
+    // Only search for deduplication within "danger" events (not monitoring)
+    // Monitoring cards stay separate from incident cards
+    const isMonitoringCard = base.status === "monitoring";
+    const statusesToSearch = isMonitoringCard ? ["monitoring"] : ["awaiting_review"];
+
     const existing = await Incident.findOne({
       camera_id: base.camera_id,
       type: base.type,
-      status: "awaiting_review",
+      status: { $in: statusesToSearch },
       updatedAt: { $gte: windowStart },
     })
       .sort({ updatedAt: -1 })
@@ -340,6 +348,73 @@ export function createIncidentService(io: IoServer) {
     },
 
     emitList,
+
+    async setVoiceAlertForIncident(
+      incident_id: string,
+      voiceUrl: string
+    ): Promise<IncidentCard | null> {
+      try {
+        const base = resolvedPublicBaseUrl();
+        const fullUrl = voiceUrl.startsWith("http") ? voiceUrl : `${base}${voiceUrl}`;
+        const doc = await Incident.findOneAndUpdate(
+          { incident_id },
+          { voice_alert_url: fullUrl },
+          { new: true }
+        ).exec();
+        if (!doc) {
+          log.warn("setVoiceAlert: incident not found", { incident_id });
+          return null;
+        }
+        const card = toCard(doc);
+        io.emit("incident:updated", card);
+        await emitList();
+        log.info("Voice alert URL set", { incident_id, url: fullUrl });
+        return card;
+      } catch (e) {
+        log.warn("setVoiceAlert failed", {
+          incident_id,
+          err: e instanceof Error ? e.message : e,
+        });
+        return null;
+      }
+    },
+
+    async clearSession(): Promise<void> {
+      // Delete all incidents from MongoDB
+      try {
+        await Incident.deleteMany({});
+        log.info("All incidents cleared from database");
+      } catch (e) {
+        log.warn("Failed to clear incidents from database", {
+          err: e instanceof Error ? e.message : e,
+        });
+      }
+
+      // Delete all clip files
+      try {
+        await rm(clipsPublicDir, { recursive: true, force: true });
+        log.info("Clips directory cleared");
+      } catch (e) {
+        log.warn("Failed to clear clips directory", {
+          err: e instanceof Error ? e.message : e,
+        });
+      }
+
+      // Delete all voice files
+      try {
+        await rm(voicePublicDir, { recursive: true, force: true });
+        log.info("Voice directory cleared");
+      } catch (e) {
+        log.warn("Failed to clear voice directory", {
+          err: e instanceof Error ? e.message : e,
+        });
+      }
+
+      // Emit empty incident list to all clients
+      io.emit("incident:list", []);
+      io.emit("session:cleared");
+      log.info("Session cleared — empty incident list broadcast");
+    },
   };
 }
 

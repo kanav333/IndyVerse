@@ -43,11 +43,14 @@ export function detectionToIncidentPayload(d: DetectionEvent): Omit<
     destination_reason,
   } = recommendHospital(d, severity, type);
 
+  // Camera health checks stay in "monitoring" status (not awaiting_review)
+  const status = d.event_type === "camera_healthy" ? "monitoring" : "awaiting_review";
+
   return {
     type,
     severity,
     confidence: d.confidence,
-    status: "awaiting_review",
+    status,
     recommended_responders: responderRec.recommended_responders,
     recommended_destination,
     eta_minutes,

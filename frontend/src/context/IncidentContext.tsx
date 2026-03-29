@@ -23,6 +23,7 @@ type IncidentContextValue = {
   refresh: () => Promise<void>;
   /** Latest camera frame base64 per camera_id (live feed) */
   latestFrames: Map<string, string>;
+  clearSession: () => Promise<void>;
 };
 
 const IncidentContext = createContext<IncidentContextValue | null>(null);
@@ -97,6 +98,24 @@ export function IncidentProvider({ children }: { children: ReactNode }) {
       setError(e instanceof Error ? e.message : "Failed to load incidents");
     } finally {
       setLoading(false);
+    }
+  }, []);
+
+  const clearSession = useCallback(async () => {
+    try {
+      const base = getApiBase();
+      const url = base === "" ? "/api/session" : `${base}/api/session`;
+      const response = await fetch(url, { method: "DELETE" });
+      if (!response.ok) {
+        throw new Error(`Failed to clear session: ${response.statusText}`);
+      }
+      // Clear local state immediately
+      setRawIncidents([]);
+      setLatestFrames(new Map());
+      autoPlayedIds.current.clear();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to clear session");
+      throw e;
     }
   }, []);
 
@@ -180,6 +199,13 @@ export function IncidentProvider({ children }: { children: ReactNode }) {
       });
     });
 
+    socket.on("session:cleared", () => {
+      console.log("[session] cleared from backend");
+      setRawIncidents([]);
+      setLatestFrames(new Map());
+      autoPlayedIds.current.clear();
+    });
+
     return () => {
       socket.disconnect();
     };
@@ -199,8 +225,9 @@ export function IncidentProvider({ children }: { children: ReactNode }) {
       socketConnected,
       refresh,
       latestFrames,
+      clearSession,
     }),
-    [incidents, rawIncidents, loading, error, socketConnected, refresh, latestFrames]
+    [incidents, rawIncidents, loading, error, socketConnected, refresh, latestFrames, clearSession]
   );
 
   return (

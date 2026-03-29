@@ -73,5 +73,15 @@ export function incidentsRouter(service: IncidentService) {
     }
   });
 
+  /** Clear all incidents and clips from current session */
+  r.delete("/session", async (req, res, next) => {
+    try {
+      await service.clearSession();
+      res.json({ ok: true, message: "Session cleared" });
+    } catch (e) {
+      next(e);
+    }
+  });
+
   return r;
 }

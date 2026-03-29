@@ -8,7 +8,8 @@ export type DetectionEventType =
   | "collapse_with_bystander_distress"
   | "possible_fight"
   | "person_down_with_bystander_attention"
-  | "verbal_distress_or_conflict";
+  | "verbal_distress_or_conflict"
+  | "camera_healthy";
 
 export interface DetectionLocation {
   lat: number;
@@ -50,7 +51,8 @@ export type IncidentType =
   | "collapse_with_bystander_distress"
   | "possible_fight"
   | "person_down_with_bystander_attention"
-  | "verbal_distress_or_conflict";
+  | "verbal_distress_or_conflict"
+  | "camera_healthy";
 
 export type IncidentSeverity = "low" | "medium" | "high" | "critical";
 
@@ -59,7 +61,8 @@ export type IncidentStatus =
   | "confirmed"
   | "false_positive"
   | "escalated"
-  | "closed";
+  | "closed"
+  | "monitoring";
 
 export type ResponderTag = "EMS" | "Police" | "Fire" | "Monitor only";
 

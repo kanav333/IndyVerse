@@ -87,6 +87,14 @@ export function IncidentQueue({
   onSelect: (id: string) => void;
   onRefresh?: () => void;
 }) {
+  // Show active/responding incidents first so new danger cards are obvious.
+  const displayIncidents = [...incidents].sort((a, b) => {
+    const aHot = a.status === "active" || a.status === "responding";
+    const bHot = b.status === "active" || b.status === "responding";
+    if (aHot !== bHot) return aHot ? -1 : 1;
+    return b.timestamp.getTime() - a.timestamp.getTime();
+  });
+
   const activeCount = incidents.filter(
     (x) => x.status === "active" || x.status === "responding"
   ).length;
@@ -100,7 +108,7 @@ export function IncidentQueue({
               <Activity className="h-5 w-5 text-severity-critical" />
               <span className="absolute -top-0.5 -right-0.5 h-2 w-2 bg-severity-critical rounded-full animate-pulse" />
             </div>
-            <h2 className="font-semibold text-foreground">Active Incidents</h2>
+            <h2 className="font-semibold text-foreground">System Status</h2>
           </div>
           <button
             type="button"
@@ -115,11 +123,11 @@ export function IncidentQueue({
           <span className="px-2 py-1 bg-severity-critical/20 text-severity-critical rounded font-medium">
             {activeCount} Active
           </span>
-          <span className="text-muted-foreground">{incidents.length} Total Today</span>
+          <span className="text-muted-foreground">{displayIncidents.length} Total</span>
         </div>
       </div>
       <div className="flex-1 overflow-y-auto p-3 space-y-2">
-        {incidents.map((inc) => (
+        {displayIncidents.map((inc) => (
           <IncidentRow
             key={inc.id}
             incident={inc}
