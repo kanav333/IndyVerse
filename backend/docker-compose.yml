@@ -1,0 +1,19 @@
+# Local MongoDB — no Atlas, no IP allowlist. Use for hackathon dev when Atlas networking is painful.
+# Requires: Docker Desktop (https://www.docker.com/products/docker-desktop/)
+#
+#   cd backend && docker compose up -d
+#   Set MONGODB_URI=mongodb://127.0.0.1:27017/indyverse in backend/.env
+#   npm run dev
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: indyverse-mongo-local
+    ports:
+      - "27017:27017"
+    volumes:
+      - indyverse_mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  indyverse_mongo_data:

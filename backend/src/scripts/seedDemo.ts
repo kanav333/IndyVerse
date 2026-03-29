@@ -19,6 +19,7 @@ const samples: DetectionEvent[] = [
     confidence: 0.88,
     audio_distress: true,
     motionless_duration: 7,
+    summary: "Seed: possible fall with motionless duration.",
   },
   {
     camera_id: "iphone_cam_2",
@@ -28,6 +29,7 @@ const samples: DetectionEvent[] = [
     confidence: 0.74,
     audio_distress: false,
     motionless_duration: 5,
+    summary: "Seed: possible altercation.",
   },
   {
     camera_id: "iphone_cam_1",
@@ -37,6 +39,7 @@ const samples: DetectionEvent[] = [
     confidence: 0.55,
     audio_distress: true,
     motionless_duration: 0,
+    summary: "Seed: distress audio only.",
   },
 ];
 
@@ -54,7 +57,9 @@ async function run() {
     await Incident.create({
       incident_id,
       type: base.type,
-      summary: "",
+      summary: base.summary,
+      timestamp: base.timestamp,
+      occurrence_count: 1,
       severity: base.severity,
       confidence: base.confidence,
       status: "awaiting_review",

@@ -5,11 +5,22 @@ import { parseDetectionEvent } from "../utils/validation.js";
 export function detectionsRouter(service: IncidentService) {
   const r = Router();
 
+  /**
+   * Person 1: POST body includes safety, summary, event_type (string).
+   * Legacy: CLAUDE.md shape without `safety`.
+   *
+   * curl -s -X POST http://localhost:3001/api/detections -H 'Content-Type: application/json' \
+   *   -d '{"camera_id":"iphone_cam_1","timestamp":"2026-03-28T23:10:00Z","safety":"danger","event_type":"collapse_with_bystander_distress","confidence":0.91,"audio_distress":true,"summary":"Possible collapse detected."}'
+   */
   r.post("/detections", async (req, res, next) => {
     try {
       const detection = parseDetectionEvent(req.body);
-      const incident = await service.createFromDetection(detection);
-      res.status(201).json(incident);
+      const result = await service.ingestDetection(detection);
+      if ("ignored" in result && result.ignored) {
+        res.status(200).json(result);
+        return;
+      }
+      res.status(201).json(result);
     } catch (e) {
       next(e);
     }

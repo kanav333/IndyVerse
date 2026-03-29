@@ -28,15 +28,17 @@ function scoreHospital(
 ): number {
   let score = -dist;
   const wantsTrauma =
-    severity === "high" &&
+    (severity === "high" || severity === "critical") &&
     (type === "medical_collapse" ||
       type === "possible_fall" ||
-      type === "person_down");
+      type === "person_down" ||
+      type === "collapse_with_bystander_distress" ||
+      type === "person_down_with_bystander_attention");
 
   if (wantsTrauma && h.trauma_level === 1 && h.accepts_emergency) {
     score += 8;
   }
-  if (severity === "high" && h.type === "trauma_er") {
+  if ((severity === "high" || severity === "critical") && h.type === "trauma_er") {
     score += 5;
   }
   if (severity === "low" && h.type === "urgent_care") {
@@ -75,8 +77,8 @@ export function recommendHospital(
   const eta = mockEtaMinutes(primary.dist, severity);
 
   let reason = `Closest fit by mock routing from incident coordinates; ${primary.h.name} scored best for severity ${severity} and type ${incidentType}.`;
-  if (severity === "high" && primary.h.trauma_level === 1) {
-    reason = `High-severity medical pattern — routing toward Level ${primary.h.trauma_level} trauma-capable ER (${primary.h.name}).`;
+  if ((severity === "high" || severity === "critical") && primary.h.trauma_level === 1) {
+    reason = `${severity === "critical" ? "Critical" : "High"}-severity medical pattern — routing toward Level ${primary.h.trauma_level} trauma-capable ER (${primary.h.name}).`;
   }
   if (severity === "low" && primary.h.type === "urgent_care") {
     reason = `Lower severity — suggesting urgent care (${primary.h.name}) with ER backup ${backup.h.name}.`;

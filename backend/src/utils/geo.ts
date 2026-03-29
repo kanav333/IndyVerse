@@ -20,7 +20,12 @@ export function distanceKm(
 
 /** Mock ETA: base minutes + distance scaling */
 export function mockEtaMinutes(distanceKm: number, severity: string): number {
-  const base = severity === "high" ? 6 : severity === "medium" ? 8 : 12;
+  const base =
+    severity === "high" || severity === "critical"
+      ? 6
+      : severity === "medium"
+        ? 8
+        : 12;
   const travel = Math.round(distanceKm * 2.2);
   return Math.max(4, base + travel);
 }

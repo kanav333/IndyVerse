@@ -1,25 +1,67 @@
 import type { DetectionEvent, IncidentSeverity } from "../types/index.js";
 
+const RANK: Record<IncidentSeverity, number> = {
+  low: 0,
+  medium: 1,
+  high: 2,
+  critical: 3,
+};
+
+export function maxSeverity(a: IncidentSeverity, b: IncidentSeverity): IncidentSeverity {
+  return RANK[a] >= RANK[b] ? a : b;
+}
+
 /**
- * Rule-based severity (Person 2 spec + CLAUDE.md §10).
- * High: strong confidence + persistence and/or audio distress.
+ * Rule-based severity: Person 1 mappings + legacy CLAUDE.md §10 behavior.
  */
 export function computeSeverity(d: DetectionEvent): IncidentSeverity {
-  const { confidence, motionless_duration, audio_distress } = d;
+  const { confidence, motionless_duration, audio_distress, event_type } = d;
+  const et = String(event_type);
 
-  if (
-    confidence >= 0.85 &&
-    (motionless_duration >= 5 || audio_distress)
-  ) {
-    return "high";
+  if (et === "collapse_with_bystander_distress") {
+    return confidence >= 0.35 ? "critical" : "medium";
+  }
+
+  if (et === "possible_fight" || et === "possible_altercation") {
+    if (audio_distress && confidence >= 0.5) return "critical";
+    if (confidence >= 0.8) return "high";
+    if (confidence >= 0.55) return "medium";
+    return "low";
+  }
+
+  if (et === "person_down_with_bystander_attention") {
+    return confidence >= 0.5 ? "high" : "medium";
+  }
+
+  if (et === "verbal_distress_or_conflict") {
+    return confidence >= 0.4 ? "medium" : "low";
   }
 
   if (
-    confidence >= 0.7 &&
-    (motionless_duration >= 3 || audio_distress || confidence >= 0.78)
+    et === "possible_fall" ||
+    et === "person_down" ||
+    et === "medical_collapse"
   ) {
-    return "medium";
+    if (confidence >= 0.85 && (motionless_duration >= 5 || audio_distress)) {
+      return "high";
+    }
+    if (
+      confidence >= 0.7 &&
+      (motionless_duration >= 3 || audio_distress || confidence >= 0.78)
+    ) {
+      return "medium";
+    }
+    return "low";
   }
 
+  if (et === "distress_audio_only") {
+    if (confidence >= 0.85 && audio_distress) return "medium";
+    if (confidence >= 0.65 && audio_distress) return "medium";
+    if (confidence >= 0.55) return "low";
+    return "low";
+  }
+
+  if (confidence >= 0.85) return "high";
+  if (confidence >= 0.65) return "medium";
   return "low";
 }

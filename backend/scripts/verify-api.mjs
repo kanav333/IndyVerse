@@ -2,6 +2,12 @@
 /**
  * Smoke-test REST endpoints. Requires: server running + valid MONGODB_URI on server.
  * Usage: BASE_URL=http://localhost:3001 node scripts/verify-api.mjs
+ *
+ * Person 1 detection (manual):
+ *   curl -s -X POST "$BASE_URL/api/detections" -H 'Content-Type: application/json' \
+ *     -d '{"camera_id":"iphone_cam_1","timestamp":"2026-03-28T23:10:00Z","safety":"danger","event_type":"collapse_with_bystander_distress","confidence":0.91,"audio_distress":true,"summary":"Test."}'
+ *
+ * Dedup + policy: npm run verify:detection
  */
 const base = (process.env.BASE_URL || "http://localhost:3001").replace(/\/$/, "");
 

@@ -11,7 +11,12 @@
     "verify:api": "node scripts/verify-api.mjs",
     "verify:socket": "node scripts/socket-smoke.mjs",
     "verify:statuses": "node scripts/verify-status-cycle.mjs",
-    "verify:engine": "node scripts/verify-event-types.mjs"
+    "verify:engine": "node scripts/verify-event-types.mjs",
+    "verify:detection": "node scripts/verify-detection-pipeline.mjs",
+    "mongo:ping": "node scripts/mongo-ping.mjs",
+    "atlas:public-ip": "node scripts/atlas-public-ip.mjs",
+    "mongo:up": "docker compose up -d",
+    "mongo:down": "docker compose down"
   },
   "dependencies": {
     "cors": "^2.8.5",

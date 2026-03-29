@@ -13,9 +13,12 @@ const incidentSchema = new mongoose.Schema(
     incident_id: { type: String, required: true, unique: true, index: true },
     type: { type: String, required: true },
     summary: { type: String, default: "" },
+    /** ISO string from the originating detection */
+    timestamp: { type: String },
+    occurrence_count: { type: Number, default: 1 },
     severity: {
       type: String,
-      enum: ["low", "medium", "high"],
+      enum: ["low", "medium", "high", "critical"],
       required: true,
     },
     confidence: { type: Number, required: true },
