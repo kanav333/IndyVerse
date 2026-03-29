@@ -1,11 +1,23 @@
 import { useRef, useState } from "react";
-import { Ambulance, AlertTriangle, Building2, Check, ExternalLink, Play, Shield, ShieldAlert, Volume2, X, XCircle } from "lucide-react";
+import { Ambulance, AlertTriangle, Building2, Check, ExternalLink, Play, Shield, ShieldAlert, Sparkles, Volume2, X, XCircle } from "lucide-react";
 import { cn } from "../lib/utils";
 import { Button } from "./ui/button";
 import type { DashboardIncident } from "../types/incident";
 import { patchIncidentStatus } from "../services/api";
 import { useIncidents } from "../context/IncidentContext";
 import { resolveMediaUrl } from "../lib/voiceUrl";
+import { severityStyles } from "../styles/labels";
+
+/** Hide "Why flagged" when it duplicates or is fully contained in the scene summary. */
+function reasonAddsDetail(summary: string, reason: string): boolean {
+  const a = summary.trim().toLowerCase();
+  const b = reason.trim().toLowerCase();
+  if (!b) return false;
+  if (a === b) return false;
+  if (a.length >= b.length && a.includes(b)) return false;
+  if (b.length >= a.length && b.includes(a)) return false;
+  return true;
+}
 
 export function RecommendedResponse({ incident }: { incident: DashboardIncident | null }) {
   const { refresh } = useIncidents();
@@ -34,6 +46,7 @@ export function RecommendedResponse({ incident }: { incident: DashboardIncident 
     incident.backendStatus === "awaiting_review" ||
     incident.backendStatus === "confirmed";
   const voice = resolveMediaUrl(incident.voiceAlertUrl);
+  const sev = severityStyles[incident.severity];
 
   async function act(
     status: "confirmed" | "false_positive" | "escalated" | "closed"
@@ -69,7 +82,96 @@ export function RecommendedResponse({ incident }: { incident: DashboardIncident 
         <p className="text-xs text-muted-foreground mt-1">AI-generated recommendations</p>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3">
+
+        {/* ── AI scene understanding (same data as before; lives in this panel) ── */}
+        <div className="p-3 bg-blue-950/20 rounded-lg border border-blue-500/30">
+          <div className="flex items-center gap-2 mb-2">
+            <Sparkles className="h-3.5 w-3.5 text-blue-400 shrink-0" />
+            <h3 className="text-xs font-semibold text-blue-400 uppercase tracking-wider">
+              AI Scene Analysis
+            </h3>
+          </div>
+          <p className="text-sm text-foreground leading-relaxed whitespace-pre-wrap">
+            {incident.summary}
+          </p>
+          {incident.reason && reasonAddsDetail(incident.summary, incident.reason) ? (
+            <div className="mt-3 pt-3 border-t border-blue-500/25">
+              <h4 className="text-[10px] font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
+                Why AI Flagged This
+              </h4>
+              <p className="text-xs text-foreground/95 leading-relaxed">{incident.reason}</p>
+            </div>
+          ) : null}
+          {incident.motionScore !== undefined ? (
+            <div className="mt-3 flex items-center gap-2">
+              <span className="text-[10px] text-muted-foreground shrink-0">Motion intensity</span>
+              <div className="flex-1 h-1.5 bg-secondary rounded-full overflow-hidden min-w-0">
+                <div
+                  className={cn(
+                    "h-full rounded-full",
+                    incident.motionScore >= 0.7 ? "bg-severity-critical" :
+                    incident.motionScore >= 0.4 ? "bg-severity-medium" : "bg-severity-low"
+                  )}
+                  style={{ width: `${Math.round(incident.motionScore * 100)}%` }}
+                />
+              </div>
+              <span className="text-[10px] font-mono text-muted-foreground tabular-nums">
+                {Math.round(incident.motionScore * 100)}%
+              </span>
+            </div>
+          ) : null}
+        </div>
+
+        <div>
+          <h3 className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+            Evidence Detected
+          </h3>
+          <div className="flex flex-wrap gap-1.5">
+            {incident.evidence.map((e, i) => (
+              <span
+                key={i}
+                className={cn(
+                  "px-2.5 py-1 rounded-full text-xs font-medium border",
+                  sev.bg,
+                  sev.text,
+                  sev.border
+                )}
+              >
+                {e}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+            Timeline
+          </h3>
+          <div className="space-y-2">
+            {incident.timeline.map((row, idx) => (
+              <div key={idx} className="flex gap-2">
+                <div className="flex flex-col items-center pt-1">
+                  <div
+                    className={cn(
+                      "h-2 w-2 rounded-full shrink-0",
+                      idx === 0 ? "bg-severity-critical" : "bg-muted-foreground/50"
+                    )}
+                  />
+                  {idx < incident.timeline.length - 1 ? (
+                    <div className="w-px flex-1 min-h-[6px] bg-border mt-0.5" />
+                  ) : null}
+                </div>
+                <div className="flex-1 min-w-0 pb-1">
+                  <p className="text-xs text-foreground leading-snug">{row.event}</p>
+                  <p className="text-[10px] text-muted-foreground mt-0.5 tabular-nums">
+                    {row.time.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* ── Multi-agency recommendation ─────────────────────── */}
         {incident.primaryResponder ? (
