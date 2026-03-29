@@ -1,0 +1,72 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T04:26:22.463Z",
+  "event_type": "possible_fight",
+  "confidence": 0.906,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 2,
+    "motion_intensity": 48.78,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 5
+  },
+  "summary": "[HIGH] Possible Fight — confidence 99%\n  • high motion detected (motion=48.8/100, score=0.98)\n  • 2 people detected\n  • CV: Person bounding box is horizontal (w/h=1.04) — likely lying down (posture_score=0.88)\n  • Gemini: \"Two individuals appear to be in physical contact, suggesting a potential altercation.\" (gemini_score=1.00)\n  • → final_score=0.954  class=HIGH",
+  "motionless_duration": 20,
+  "severity": "high",
+  "is_danger": true,
+  "final_class": "HIGH",
+  "fusion_scores": {
+    "motion_score": 0.976,
+    "posture_score": 0.88,
+    "gemini_score": 1,
+    "final_score": 0.954,
+    "strategy_a": "HIGH",
+    "strategy_b": "HIGH",
+    "final_class": "HIGH"
+  },
+  "reason_chain": [
+    "high motion detected (motion=48.8/100, score=0.98)",
+    "2 people detected",
+    "CV: Person bounding box is horizontal (w/h=1.04) — likely lying down (posture_score=0.88)",
+    "Gemini: \"Two individuals appear to be in physical contact, suggesting a potential altercation.\" (gemini_score=1.00)",
+    "→ final_score=0.954  class=HIGH"
+  ],
+  "gemini_analysis": {
+    "is_danger": true,
+    "scene_description": "Two individuals appear to be in physical contact, suggesting a potential altercation.",
+    "reason": "The presence of physical contact between two people indicates a possible fight.",
+    "severity": "medium",
+    "recommended_responder": "Police"
+  },
+  "gemini_scene_text": "Two individuals appear to be in physical contact, suggesting a potential altercation. — The presence of physical contact between two people indicates a possible fight.",
+  "keyword_labels": [
+    {
+      "keyword": "fight",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "altercation",
+      "delta": 0.25,
+      "label": "danger"
+    }
+  ],
+  "keyword_score": 0.45,
+  "raw_confidence": 0.99,
+  "smoother": {
+    "frame_count": 56,
+    "window_size": 4,
+    "avg_confidence": 0.906,
+    "raw_confidence": 0.99,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "fight",
+    "cooldown_remaining_s": 5,
+    "alert_allowed": false,
+    "suppressed_reason": "cooldown_fight_5s"
+  }
+}

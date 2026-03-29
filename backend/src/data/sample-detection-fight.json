@@ -1,0 +1,15 @@
+{
+  "camera_id": "CAM-DEMO-01",
+  "timestamp": "2026-03-29T21:15:00Z",
+  "location": {
+    "lat": 39.7684,
+    "lng": -86.1581
+  },
+  "safety": "danger",
+  "event_type": "fight_with_distress_audio",
+  "confidence": 0.94,
+  "audio_distress": true,
+  "motionless_duration": 8,
+  "summary": "Possible violent altercation detected. One individual struck another, resulting in a person down on the ground. A bystander is shouting for help and requesting emergency services.",
+  "reason": "Rapid motion detected between two people, followed by a person down state. Distress audio present with bystander attention and urgent tone ('Help!' and 'Call 911!')."
+}

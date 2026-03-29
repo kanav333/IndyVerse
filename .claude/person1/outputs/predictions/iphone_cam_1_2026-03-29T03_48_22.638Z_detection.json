@@ -1,0 +1,65 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T03:48:22.638Z",
+  "event_type": "normal_activity",
+  "confidence": 0.554,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 0,
+    "motion_intensity": 62.84,
+    "detection_method": "computer_vision",
+    "orientations": []
+  },
+  "summary": "[MEDIUM] Normal Activity — confidence 41%\n  • high motion detected (motion=62.8/100, score=1.00)\n  • no person detected in frame\n  • CV: normal posture / safe scene (posture_score=0.05)\n  • Gemini: \"A desk with a computer mouse and some items on it.\" (gemini_score=0.00)\n  • → final_score=0.415  class=MEDIUM",
+  "severity": "medium",
+  "is_danger": true,
+  "final_class": "MEDIUM",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.05,
+    "gemini_score": 0,
+    "final_score": 0.415,
+    "strategy_a": "MEDIUM",
+    "strategy_b": "SAFE",
+    "final_class": "MEDIUM"
+  },
+  "reason_chain": [
+    "high motion detected (motion=62.8/100, score=1.00)",
+    "no person detected in frame",
+    "CV: normal posture / safe scene (posture_score=0.05)",
+    "Gemini: \"A desk with a computer mouse and some items on it.\" (gemini_score=0.00)",
+    "→ final_score=0.415  class=MEDIUM"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "A desk with a computer mouse and some items on it.",
+    "reason": "There are no people present and the scene appears to be a normal workspace.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "A desk with a computer mouse and some items on it. — There are no people present and the scene appears to be a normal workspace.",
+  "keyword_labels": [
+    {
+      "keyword": "normal",
+      "delta": -0.1,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": -0.1,
+  "raw_confidence": 0.41,
+  "smoother": {
+    "frame_count": 47,
+    "window_size": 4,
+    "avg_confidence": 0.554,
+    "raw_confidence": 0.41,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "safe",
+    "cooldown_remaining_s": 0,
+    "alert_allowed": true,
+    "suppressed_reason": null
+  }
+}

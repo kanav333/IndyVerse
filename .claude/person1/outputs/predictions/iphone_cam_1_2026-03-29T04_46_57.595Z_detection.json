@@ -1,0 +1,72 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T04:46:57.595Z",
+  "event_type": "person_down_with_bystander_attention",
+  "confidence": 0.95,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 2,
+    "motion_intensity": 96.74,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 10
+  },
+  "summary": "[HIGH] Person Down With Bystander Attention — confidence 99%\n  • high motion detected (motion=96.7/100, score=1.00)\n  • 2 people detected\n  • CV: Person bounding box is horizontal (w/h=1.49) — likely lying down (posture_score=0.93)\n  • Gemini: \"One person is down on the floor while another person is providing assistance.\" (gemini_score=1.00)\n  • → final_score=0.979  class=HIGH",
+  "motionless_duration": 1256,
+  "severity": "high",
+  "is_danger": true,
+  "final_class": "HIGH",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.93,
+    "gemini_score": 1,
+    "final_score": 0.979,
+    "strategy_a": "HIGH",
+    "strategy_b": "HIGH",
+    "final_class": "HIGH"
+  },
+  "reason_chain": [
+    "high motion detected (motion=96.7/100, score=1.00)",
+    "2 people detected",
+    "CV: Person bounding box is horizontal (w/h=1.49) — likely lying down (posture_score=0.93)",
+    "Gemini: \"One person is down on the floor while another person is providing assistance.\" (gemini_score=1.00)",
+    "→ final_score=0.979  class=HIGH"
+  ],
+  "gemini_analysis": {
+    "is_danger": true,
+    "scene_description": "One person is down on the floor while another person is providing assistance.",
+    "reason": "The presence of a person down on the floor indicates a potential medical emergency requiring attention.",
+    "severity": "high",
+    "recommended_responder": "EMS"
+  },
+  "gemini_scene_text": "One person is down on the floor while another person is providing assistance. — The presence of a person down on the floor indicates a potential medical emergency requiring attention.",
+  "keyword_labels": [
+    {
+      "keyword": "emergency",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "floor",
+      "delta": 0.1,
+      "label": "danger"
+    }
+  ],
+  "keyword_score": 0.3,
+  "raw_confidence": 0.99,
+  "smoother": {
+    "frame_count": 61,
+    "window_size": 4,
+    "avg_confidence": 0.95,
+    "raw_confidence": 0.99,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "medical",
+    "cooldown_remaining_s": 19.8,
+    "alert_allowed": false,
+    "suppressed_reason": "cooldown_medical_20s"
+  }
+}

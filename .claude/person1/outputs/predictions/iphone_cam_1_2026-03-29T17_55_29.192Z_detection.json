@@ -1,0 +1,71 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T17:55:29.192Z",
+  "event_type": "help_seeking_behavior",
+  "confidence": 0.752,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 1,
+    "motion_intensity": 92.73,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 7
+  },
+  "summary": "[MEDIUM] Help Seeking Behavior — confidence 65%\n  • high motion detected (motion=92.7/100, score=1.00)\n  • 1 person detected\n  • CV: Single person with erratic high motion (motion=92.7) (posture_score=0.65)\n  • Gemini: \"A person is standing on the sidewalk near a street.\" (gemini_score=0.00)\n  • → final_score=0.595  class=MEDIUM",
+  "severity": "medium",
+  "is_danger": true,
+  "final_class": "MEDIUM",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.65,
+    "gemini_score": 0,
+    "final_score": 0.595,
+    "strategy_a": "MEDIUM",
+    "strategy_b": "MEDIUM",
+    "final_class": "MEDIUM"
+  },
+  "reason_chain": [
+    "high motion detected (motion=92.7/100, score=1.00)",
+    "1 person detected",
+    "CV: Single person with erratic high motion (motion=92.7) (posture_score=0.65)",
+    "Gemini: \"A person is standing on the sidewalk near a street.\" (gemini_score=0.00)",
+    "→ final_score=0.595  class=MEDIUM"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "A person is standing on the sidewalk near a street.",
+    "reason": "The individual is standing still and appears to be engaged in normal activity.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "A person is standing on the sidewalk near a street. — The individual is standing still and appears to be engaged in normal activity.",
+  "keyword_labels": [
+    {
+      "keyword": "standing",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "normal",
+      "delta": -0.1,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": -0.2,
+  "raw_confidence": 0.65,
+  "smoother": {
+    "frame_count": 89,
+    "window_size": 4,
+    "avg_confidence": 0.752,
+    "raw_confidence": 0.65,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "other",
+    "cooldown_remaining_s": 0,
+    "alert_allowed": true,
+    "suppressed_reason": null
+  }
+}

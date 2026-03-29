@@ -1,0 +1,81 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T17:55:35.686Z",
+  "event_type": "crowd_disturbance",
+  "confidence": 0.718,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 3,
+    "motion_intensity": 100,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 8
+  },
+  "summary": "[MEDIUM] Crowd Disturbance — confidence 65%\n  • high motion detected (motion=100.0/100, score=1.00)\n  • 3 people detected\n  • CV: Multiple people with high motion (motion=100.0) (posture_score=0.65)\n  • Gemini: \"Three people are walking on the street near a stop sign.\" (gemini_score=0.00)\n  • → final_score=0.595  class=MEDIUM",
+  "severity": "medium",
+  "is_danger": true,
+  "final_class": "MEDIUM",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.65,
+    "gemini_score": 0,
+    "final_score": 0.595,
+    "strategy_a": "MEDIUM",
+    "strategy_b": "MEDIUM",
+    "final_class": "MEDIUM"
+  },
+  "reason_chain": [
+    "high motion detected (motion=100.0/100, score=1.00)",
+    "3 people detected",
+    "CV: Multiple people with high motion (motion=100.0) (posture_score=0.65)",
+    "Gemini: \"Three people are walking on the street near a stop sign.\" (gemini_score=0.00)",
+    "→ final_score=0.595  class=MEDIUM"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "Three people are walking on the street near a stop sign.",
+    "reason": "The individuals are engaged in normal walking activity without signs of distress or aggression.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "Three people are walking on the street near a stop sign. — The individuals are engaged in normal walking activity without signs of distress or aggression.",
+  "keyword_labels": [
+    {
+      "keyword": "distress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "aggress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "walking",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "normal",
+      "delta": -0.1,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": 0.2,
+  "raw_confidence": 0.65,
+  "smoother": {
+    "frame_count": 90,
+    "window_size": 4,
+    "avg_confidence": 0.718,
+    "raw_confidence": 0.65,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "fight",
+    "cooldown_remaining_s": 0,
+    "alert_allowed": true,
+    "suppressed_reason": null
+  }
+}

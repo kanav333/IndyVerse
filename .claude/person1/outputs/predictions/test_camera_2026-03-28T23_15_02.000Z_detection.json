@@ -1,0 +1,9 @@
+{
+  "camera_id": "test_camera",
+  "timestamp": "2026-03-28T23:15:02.000Z",
+  "event_type": "non_emergency_downward_motion",
+  "confidence": 0.76,
+  "audio_distress": false,
+  "motionless_duration": 15,
+  "summary": "Person sitting or bending down. Non-emergency motion detected."
+}

@@ -1,0 +1,8 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-28T20:51:36.238Z",
+  "event_type": "distress_audio_event",
+  "confidence": 0.69,
+  "audio_distress": true,
+  "summary": "Low confidence detection. Audio distress detected. Possible scream or distress vocalization."
+}

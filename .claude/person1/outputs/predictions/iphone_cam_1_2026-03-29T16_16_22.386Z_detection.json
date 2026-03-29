@@ -1,0 +1,70 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T16:16:22.386Z",
+  "event_type": "normal_activity",
+  "confidence": 0.639,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 0,
+    "motion_intensity": 90.1,
+    "detection_method": "computer_vision",
+    "orientations": []
+  },
+  "summary": "[MEDIUM] Normal Activity — confidence 41%\n  • high motion detected (motion=90.1/100, score=1.00)\n  • no person detected in frame\n  • CV: normal posture / safe scene (posture_score=0.05)\n  • Gemini: \"The image shows an empty street with no visible people or signs of distress.\" (gemini_score=0.00)\n  • → final_score=0.415  class=MEDIUM",
+  "severity": "medium",
+  "is_danger": true,
+  "final_class": "MEDIUM",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.05,
+    "gemini_score": 0,
+    "final_score": 0.415,
+    "strategy_a": "MEDIUM",
+    "strategy_b": "SAFE",
+    "final_class": "MEDIUM"
+  },
+  "reason_chain": [
+    "high motion detected (motion=90.1/100, score=1.00)",
+    "no person detected in frame",
+    "CV: normal posture / safe scene (posture_score=0.05)",
+    "Gemini: \"The image shows an empty street with no visible people or signs of distress.\" (gemini_score=0.00)",
+    "→ final_score=0.415  class=MEDIUM"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "The image shows an empty street with no visible people or signs of distress.",
+    "reason": "There are no people detected in the image, indicating a lack of emergency situation.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "The image shows an empty street with no visible people or signs of distress. — There are no people detected in the image, indicating a lack of emergency situation.",
+  "keyword_labels": [
+    {
+      "keyword": "distress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "emergency",
+      "delta": 0.2,
+      "label": "danger"
+    }
+  ],
+  "keyword_score": 0.4,
+  "raw_confidence": 0.41,
+  "smoother": {
+    "frame_count": 67,
+    "window_size": 4,
+    "avg_confidence": 0.639,
+    "raw_confidence": 0.41,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "safe",
+    "cooldown_remaining_s": 0,
+    "alert_allowed": true,
+    "suppressed_reason": null
+  }
+}

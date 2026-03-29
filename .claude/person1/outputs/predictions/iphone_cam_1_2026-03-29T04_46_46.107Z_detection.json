@@ -1,0 +1,81 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T04:46:46.107Z",
+  "event_type": "possible_fight",
+  "confidence": 0.892,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 2,
+    "motion_intensity": 84.06,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 8
+  },
+  "summary": "[MEDIUM] Possible Fight — confidence 82%\n  • high motion detected (motion=84.1/100, score=1.00)\n  • 2 people detected\n  • CV: People bounding boxes overlap with motion (motion=84.1) (posture_score=0.82)\n  • Gemini: \"Two individuals are standing and interacting in a casual setting.\" (gemini_score=0.00)\n  • → final_score=0.646  class=MEDIUM",
+  "severity": "medium",
+  "is_danger": true,
+  "final_class": "MEDIUM",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.82,
+    "gemini_score": 0,
+    "final_score": 0.646,
+    "strategy_a": "MEDIUM",
+    "strategy_b": "MEDIUM",
+    "final_class": "MEDIUM"
+  },
+  "reason_chain": [
+    "high motion detected (motion=84.1/100, score=1.00)",
+    "2 people detected",
+    "CV: People bounding boxes overlap with motion (motion=84.1) (posture_score=0.82)",
+    "Gemini: \"Two individuals are standing and interacting in a casual setting.\" (gemini_score=0.00)",
+    "→ final_score=0.646  class=MEDIUM"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "Two individuals are standing and interacting in a casual setting.",
+    "reason": "The individuals appear to be engaged in a normal conversation without signs of distress or aggression.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "Two individuals are standing and interacting in a casual setting. — The individuals appear to be engaged in a normal conversation without signs of distress or aggression.",
+  "keyword_labels": [
+    {
+      "keyword": "distress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "aggress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "standing",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "normal",
+      "delta": -0.1,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": 0.2,
+  "raw_confidence": 0.82,
+  "smoother": {
+    "frame_count": 59,
+    "window_size": 4,
+    "avg_confidence": 0.892,
+    "raw_confidence": 0.82,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "fight",
+    "cooldown_remaining_s": 0,
+    "alert_allowed": true,
+    "suppressed_reason": null
+  }
+}

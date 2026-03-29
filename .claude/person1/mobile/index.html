@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta http-equiv="Permissions-Policy" content="camera=(self), microphone=()" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>IndyVerse — Mobile Camera</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>IndyVerse camera</h1>
+        <p class="status" id="status" data-state="ready">Ready</p>
+        <p class="api-hint" id="apiHint"></p>
+      </header>
+      <div class="preview-wrap">
+        <video id="preview" playsinline autoplay muted></video>
+        <canvas id="capture" aria-hidden="true"></canvas>
+      </div>
+      <footer class="app__footer">
+        <div class="btn-row">
+          <button type="button" id="btnStart" class="btn btn--primary">Start Sending</button>
+          <button type="button" id="btnStop" class="btn btn--stop" disabled>Stop Sending</button>
+        </div>
+      </footer>
+    </main>
+    <!--
+      Default to JPEG mode for reliability on iPhone demos (including when screen recording is active).
+      WebRTC remains available via explicit query override: ?mode=webrtc
+      Override: ?mode=jpeg | ?mode=webrtc
+    -->
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        if (q.get("mode") === "webrtc") {
+          loadModule("main.bundle.mjs");
+          return;
+        }
+        if (q.get("mode") === "jpeg") {
+          loadClassic("app.js");
+          return;
+        }
+        var host = (location.hostname || "").toLowerCase();
+        var tunnelHost =
+          /ngrok|trycloudflare|loca\.lt|localhost\.run|serveo\.net|pagekite\.me|cloudflaretunnel/i.test(
+            host
+          );
+        if (tunnelHost) {
+          loadClassic("app.js");
+          return;
+        }
+        if (location.protocol === "https:") {
+          loadClassic("app.js");
+          return;
+        }
+        // Reliability-first default:
+        // Even on private LAN, prefer JPEG unless user explicitly requests WebRTC.
+        if (location.protocol === "http:" && isPrivateLan(host)) {
+          loadClassic("app.js");
+          return;
+        }
+        loadClassic("app.js");
+
+        function isPrivateLan(h) {
+          if (h === "localhost" || h === "127.0.0.1") return true;
+          var p = h.split(".");
+          if (p.length !== 4) return false;
+          var a = parseInt(p[0], 10);
+          var b = parseInt(p[1], 10);
+          if (a === 10) return true;
+          if (a === 192 && b === 168) return true;
+          if (a === 172 && b >= 16 && b <= 31) return true;
+          if (a === 100 && b >= 64 && b <= 127) return true;
+          return false;
+        }
+        function loadClassic(src) {
+          var s = document.createElement("script");
+          s.src = src;
+          s.async = false;
+          document.body.appendChild(s);
+        }
+        function loadModule(src) {
+          var s = document.createElement("script");
+          s.type = "module";
+          s.src = src;
+          document.body.appendChild(s);
+        }
+      })();
+    </script>
+  </body>
+</html>

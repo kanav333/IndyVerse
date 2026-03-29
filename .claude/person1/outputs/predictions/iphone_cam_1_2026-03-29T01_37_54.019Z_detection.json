@@ -1,0 +1,82 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T01:37:54.019Z",
+  "event_type": "medical_collapse",
+  "confidence": 0.865,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 1,
+    "motion_intensity": 38.46,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 6
+  },
+  "summary": "[MEDIUM] Medical Collapse — confidence 93%\n  • high motion detected (motion=38.5/100, score=0.77)\n  • 1 person detected\n  • CV: Person bounding box is horizontal (w/h=1.22) — likely lying down (posture_score=0.93)\n  • Gemini: \"A person is sitting and waving their hands while smiling.\" (gemini_score=0.00)\n  • → final_score=0.587  class=MEDIUM",
+  "motionless_duration": 25,
+  "severity": "medium",
+  "is_danger": true,
+  "final_class": "MEDIUM",
+  "fusion_scores": {
+    "motion_score": 0.769,
+    "posture_score": 0.93,
+    "gemini_score": 0,
+    "final_score": 0.587,
+    "strategy_a": "MEDIUM",
+    "strategy_b": "MEDIUM",
+    "final_class": "MEDIUM"
+  },
+  "reason_chain": [
+    "high motion detected (motion=38.5/100, score=0.77)",
+    "1 person detected",
+    "CV: Person bounding box is horizontal (w/h=1.22) — likely lying down (posture_score=0.93)",
+    "Gemini: \"A person is sitting and waving their hands while smiling.\" (gemini_score=0.00)",
+    "→ final_score=0.587  class=MEDIUM"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "A person is sitting and waving their hands while smiling.",
+    "reason": "The individual is engaged in a normal activity and appears to be in a safe and non-threatening situation.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "A person is sitting and waving their hands while smiling. — The individual is engaged in a normal activity and appears to be in a safe and non-threatening situation.",
+  "keyword_labels": [
+    {
+      "keyword": "sitting",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "smiling",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "normal",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "safe",
+      "delta": -0.2,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": -0.5,
+  "raw_confidence": 0.93,
+  "smoother": {
+    "frame_count": 38,
+    "window_size": 4,
+    "avg_confidence": 0.865,
+    "raw_confidence": 0.93,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "medical",
+    "cooldown_remaining_s": 0.3,
+    "alert_allowed": false,
+    "suppressed_reason": "cooldown_medical_0s"
+  }
+}

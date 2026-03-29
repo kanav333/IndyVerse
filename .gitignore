@@ -26,3 +26,11 @@ venv/
 # Logs
 *.log
 npm-debug.log*
+
+# Generated voice clips (ElevenLabs)
+backend/public/voice/*.mp3
+
+# Person1 — captured frames (keep folder, ignore JPEGs)
+person1/backend/uploads/*.jpg
+person1/backend/uploads/*.jpeg
+person1/backend/uploads/*.png

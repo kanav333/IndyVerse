@@ -1,0 +1,8 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-28T20:51:37.239Z",
+  "event_type": "fight_with_distress_audio",
+  "confidence": 0.78,
+  "audio_distress": true,
+  "summary": "Physical altercation with audio distress. High priority incident."
+}

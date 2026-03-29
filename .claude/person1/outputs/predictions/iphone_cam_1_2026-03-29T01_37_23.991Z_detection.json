@@ -1,0 +1,77 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T01:37:23.991Z",
+  "event_type": "normal_activity",
+  "confidence": 0.703,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 1,
+    "motion_intensity": 27.33,
+    "detection_method": "computer_vision",
+    "orientations": [
+      "crouching_or_sitting"
+    ]
+  },
+  "summary": "[SAFE] Normal Activity — confidence 74%\n  • moderate motion (motion=27.3/100)\n  • 1 person detected\n  • CV: normal posture / safe scene (posture_score=0.12)\n  • Gemini: \"A person is sitting with their head resting on their hand.\" (gemini_score=0.00)\n  • → final_score=0.255  class=SAFE",
+  "severity": "low",
+  "is_danger": false,
+  "final_class": "SAFE",
+  "fusion_scores": {
+    "motion_score": 0.547,
+    "posture_score": 0.12,
+    "gemini_score": 0,
+    "final_score": 0.255,
+    "strategy_a": "SAFE",
+    "strategy_b": "SAFE",
+    "final_class": "SAFE"
+  },
+  "reason_chain": [
+    "moderate motion (motion=27.3/100)",
+    "1 person detected",
+    "CV: normal posture / safe scene (posture_score=0.12)",
+    "Gemini: \"A person is sitting with their head resting on their hand.\" (gemini_score=0.00)",
+    "→ final_score=0.255  class=SAFE"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "A person is sitting with their head resting on their hand.",
+    "reason": "The individual appears to be in a relaxed position and is not exhibiting signs of distress or danger.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "A person is sitting with their head resting on their hand. — The individual appears to be in a relaxed position and is not exhibiting signs of distress or danger.",
+  "keyword_labels": [
+    {
+      "keyword": "distress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "danger",
+      "delta": 0.15,
+      "label": "danger"
+    },
+    {
+      "keyword": "sitting",
+      "delta": -0.1,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": 0.25,
+  "raw_confidence": 0.74,
+  "smoother": {
+    "frame_count": 32,
+    "window_size": 4,
+    "avg_confidence": 0.703,
+    "raw_confidence": 0.74,
+    "danger_frames": 3,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "safe",
+    "cooldown_remaining_s": 4.1,
+    "alert_allowed": false,
+    "suppressed_reason": "safe_or_no_majority"
+  }
+}

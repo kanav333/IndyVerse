@@ -1,0 +1,8 @@
+{
+  "camera_id": "demo_camera",
+  "timestamp": "2026-03-28T23:31:00.000Z",
+  "event_type": "fight_with_distress_audio",
+  "confidence": 0.79,
+  "audio_distress": true,
+  "summary": "Physical altercation with audio distress. High priority incident."
+}

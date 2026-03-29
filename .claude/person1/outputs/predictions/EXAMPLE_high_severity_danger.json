@@ -1,0 +1,9 @@
+{
+  "camera_id": "demo_camera",
+  "timestamp": "2026-03-28T23:30:00.000Z",
+  "event_type": "collapse_with_bystander_distress",
+  "confidence": 0.88,
+  "audio_distress": true,
+  "motionless_duration": 12,
+  "summary": "Person collapsed with distressed bystanders. Likely medical emergency. Audio distress also detected."
+}
