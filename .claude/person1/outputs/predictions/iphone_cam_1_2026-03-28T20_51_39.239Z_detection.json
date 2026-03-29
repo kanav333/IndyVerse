@@ -1,0 +1,9 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-28T20:51:39.239Z",
+  "event_type": "non_emergency_downward_motion",
+  "confidence": 0.97,
+  "audio_distress": false,
+  "motionless_duration": 15,
+  "summary": "High confidence detection. Person sitting or bending down. Non-emergency motion detected."
+}

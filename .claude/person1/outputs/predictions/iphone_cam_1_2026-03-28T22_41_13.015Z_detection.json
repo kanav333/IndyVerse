@@ -1,0 +1,17 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-28T22:41:13.015Z",
+  "event_type": "non_emergency_downward_motion",
+  "confidence": 0.82,
+  "audio_distress": false,
+  "model_version": "cv_yolo_mediapipe_v1",
+  "cv_analysis": {
+    "people_detected": 2,
+    "motion_intensity": 0,
+    "detection_method": "computer_vision",
+    "body_orientation": "sitting_or_down",
+    "torso_angle": 177.1
+  },
+  "motionless_duration": 8,
+  "summary": "Person sitting or bending down. Non-emergency motion detected. (Person in sitting_or_down position (motion=0.0))"
+}

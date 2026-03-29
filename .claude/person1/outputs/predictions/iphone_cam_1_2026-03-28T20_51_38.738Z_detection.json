@@ -1,0 +1,8 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-28T20:51:38.738Z",
+  "event_type": "normal_activity",
+  "confidence": 0.77,
+  "audio_distress": false,
+  "summary": "Normal activity detected. No emergency indicators present."
+}

@@ -1,0 +1,50 @@
+================================================================================
+INDYVERSE RESPONSE — HOUR 1: PERSON 1 SCOPE + LOCKED SCENARIO LIST
+================================================================================
+
+PERSON 1 OWNS
+-------------
+• Mobile camera web app (browser capture + preview)
+• Frame sending to backend
+• Frame ingestion (normalize, tag, forward to inference)
+• AI detection: safe vs danger (not full dispatch logic)
+• Structured detection JSON emitted for downstream fusion / incident engine
+
+This matches the project plan: video/audio → fusion → incident, with a hackathon-friendly
+pipeline (rules + lightweight CV, not one giant model).
+
+
+FINAL CLASS LIST (LOCKED)
+-------------------------
+
+Safe (2):
+  normal_activity
+  non_emergency_downward_motion
+
+Danger (8):
+  possible_fight
+  verbal_distress_or_conflict
+  crowd_disturbance
+  person_down_with_bystander_attention
+  help_seeking_behavior
+  distress_audio_event
+  fight_with_distress_audio
+  collapse_with_bystander_distress
+
+
+DATA FOLDERS
+------------
+Recordings and clips go under:
+  person1/ml/data/raw/<event_type_name>/
+
+Folder names match the class list above (one folder per class).
+
+
+MESSAGE TO DEV 2 (COPY/PASTE)
+-----------------------------
+My output schema will be camera_id, timestamp, event_type, confidence, optional audio flags
+
+
+================================================================================
+END
+================================================================================
