@@ -30,3 +30,12 @@ export function formatShortTime(iso: string): string {
     minute: '2-digit',
   })
 }
+
+/** Clock-only label for timeline rows (e.g. 8:38 PM). */
+export function formatTimeLabel(iso: string): string {
+  return new Date(iso).toLocaleString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  })
+}

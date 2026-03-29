@@ -33,6 +33,12 @@ export interface IncidentEvidencePoint {
   label: string
 }
 
+/** Single fused or modality-specific signal the pipeline surfaced */
+export interface DetectedSignal {
+  label: string
+  source: 'vision' | 'audio' | 'fusion'
+}
+
 export interface Incident {
   id: string
   title: string
@@ -51,6 +57,14 @@ export interface Incident {
   hospital: HospitalRecommendation
   rationale: string
   evidenceTimeline?: IncidentEvidencePoint[]
+  /** Structured AI reasoning for operator review (optional for backward compatibility) */
+  detectedSignals?: DetectedSignal[]
+  /** Short operator-facing tags for the workspace evidence strip */
+  evidenceChips?: string[]
+  /** One or two sentences: why the system opened an incident */
+  whyFlagged?: string
+  /** Plain-language explanation of the confidence score */
+  confidenceExplanation?: string
 }
 
 export interface ActivityEntry {
@@ -69,4 +83,6 @@ export interface Operator {
   name: string
   role?: string
   avatarUrl?: string
+  /** e.g. Shift A • Zone 1 */
+  shiftLine?: string
 }

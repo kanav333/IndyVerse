@@ -1,14 +1,16 @@
-import { AmbientBackground } from './components/AmbientBackground'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { DashboardPage } from './pages/DashboardPage'
+import { AllActivityPage } from './pages/AllActivityPage'
 
 function App() {
   return (
-    <div className="relative flex h-full min-h-screen flex-col">
-      <AmbientBackground />
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-        <DashboardPage />
-      </div>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<DashboardPage />} />
+        <Route path="/activity" element={<AllActivityPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
