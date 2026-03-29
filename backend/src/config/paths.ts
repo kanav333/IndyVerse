@@ -5,3 +5,5 @@ import { fileURLToPath } from "node:url";
 const backendRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 export const voicePublicDir = join(backendRoot, "public", "voice");
+export const clipsPublicDir = join(backendRoot, "public", "clips");
+export const publicDir = join(backendRoot, "public");

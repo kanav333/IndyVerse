@@ -73,6 +73,9 @@ function parsePerson1Body(b: Record<string, unknown>): DetectionEvent {
     motionless_duration: motionless,
     safety,
     summary: typeof b.summary === "string" ? b.summary : "",
+    reason: typeof b.reason === "string" ? b.reason : undefined,
+    severity_hint: typeof b.severity_hint === "string" ? b.severity_hint : undefined,
+    motion_score: typeof b.motion_score === "number" ? b.motion_score : undefined,
   };
 }
 

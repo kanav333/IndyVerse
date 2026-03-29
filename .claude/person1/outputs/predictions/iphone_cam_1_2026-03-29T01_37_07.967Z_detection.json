@@ -1,0 +1,81 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T01:37:07.967Z",
+  "event_type": "possible_fight",
+  "confidence": 0.63,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 2,
+    "motion_intensity": 90.32,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 1
+  },
+  "summary": "[MEDIUM] Possible Fight — confidence 82%\n  • high motion detected (motion=90.3/100, score=1.00)\n  • 2 people detected\n  • CV: People bounding boxes overlap with motion (motion=90.3) (posture_score=0.82)\n  • Gemini: \"A person is sitting and using a laptop.\" (gemini_score=0.00)\n  • → final_score=0.646  class=MEDIUM",
+  "severity": "medium",
+  "is_danger": true,
+  "final_class": "MEDIUM",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.82,
+    "gemini_score": 0,
+    "final_score": 0.646,
+    "strategy_a": "MEDIUM",
+    "strategy_b": "MEDIUM",
+    "final_class": "MEDIUM"
+  },
+  "reason_chain": [
+    "high motion detected (motion=90.3/100, score=1.00)",
+    "2 people detected",
+    "CV: People bounding boxes overlap with motion (motion=90.3) (posture_score=0.82)",
+    "Gemini: \"A person is sitting and using a laptop.\" (gemini_score=0.00)",
+    "→ final_score=0.646  class=MEDIUM"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "A person is sitting and using a laptop.",
+    "reason": "The individual is engaged in normal activity and shows no signs of distress or danger.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "A person is sitting and using a laptop. — The individual is engaged in normal activity and shows no signs of distress or danger.",
+  "keyword_labels": [
+    {
+      "keyword": "distress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "danger",
+      "delta": 0.15,
+      "label": "danger"
+    },
+    {
+      "keyword": "sitting",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "normal",
+      "delta": -0.1,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": 0.15,
+  "raw_confidence": 0.82,
+  "smoother": {
+    "frame_count": 29,
+    "window_size": 4,
+    "avg_confidence": 0.63,
+    "raw_confidence": 0.82,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "fight",
+    "cooldown_remaining_s": 0,
+    "alert_allowed": true,
+    "suppressed_reason": null
+  }
+}

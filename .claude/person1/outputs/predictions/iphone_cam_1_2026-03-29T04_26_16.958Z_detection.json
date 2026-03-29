@@ -1,0 +1,72 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T04:26:16.958Z",
+  "event_type": "person_down_with_bystander_attention",
+  "confidence": 0.844,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 2,
+    "motion_intensity": 68.9,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 4
+  },
+  "summary": "[HIGH] Person Down With Bystander Attention — confidence 88%\n  • high motion detected (motion=68.9/100, score=1.00)\n  • 2 people detected\n  • CV: Person bounding box is horizontal (w/h=1.39) — likely lying down (posture_score=0.88)\n  • Gemini: \"Two individuals are engaged in normal activities in a room.\" (gemini_score=0.00)\n  • → final_score=0.664  class=HIGH",
+  "motionless_duration": 15,
+  "severity": "high",
+  "is_danger": true,
+  "final_class": "HIGH",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.88,
+    "gemini_score": 0,
+    "final_score": 0.664,
+    "strategy_a": "HIGH",
+    "strategy_b": "MEDIUM",
+    "final_class": "HIGH"
+  },
+  "reason_chain": [
+    "high motion detected (motion=68.9/100, score=1.00)",
+    "2 people detected",
+    "CV: Person bounding box is horizontal (w/h=1.39) — likely lying down (posture_score=0.88)",
+    "Gemini: \"Two individuals are engaged in normal activities in a room.\" (gemini_score=0.00)",
+    "→ final_score=0.664  class=HIGH"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "Two individuals are engaged in normal activities in a room.",
+    "reason": "Both individuals appear to be sitting and engaged in non-threatening activities.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "Two individuals are engaged in normal activities in a room. — Both individuals appear to be sitting and engaged in non-threatening activities.",
+  "keyword_labels": [
+    {
+      "keyword": "sitting",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "normal",
+      "delta": -0.1,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": -0.2,
+  "raw_confidence": 0.88,
+  "smoother": {
+    "frame_count": 55,
+    "window_size": 4,
+    "avg_confidence": 0.844,
+    "raw_confidence": 0.88,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "medical",
+    "cooldown_remaining_s": 0,
+    "alert_allowed": true,
+    "suppressed_reason": null
+  }
+}

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { Server as IoServer } from "socket.io";
 import { dangerConfidenceMin, dedupWindowMs } from "../config/detectionPolicy.js";
 import { resolvedPublicBaseUrl, isElevenLabsConfigured } from "../config/env.js";
-import { voicePublicDir } from "../config/paths.js";
+import { voicePublicDir, clipsPublicDir } from "../config/paths.js";
 import {
   detectionToIncidentPayload,
   resolveIncidentFields,
@@ -17,7 +17,7 @@ import type {
   IncidentStatus,
   IngestDetectionResult,
 } from "../types/index.js";
-import { buildIncidentVoiceScript } from "../utils/voiceScript.js";
+import { buildIncidentVoiceScript, buildStatusVoiceScript } from "../utils/voiceScript.js";
 import { nextIncidentId } from "../utils/id.js";
 import { log } from "../utils/logger.js";
 
@@ -64,6 +64,32 @@ export function createIncidentService(io: IoServer) {
     }
   }
 
+  /**
+   * Generates a short spoken status-change phrase via ElevenLabs and emits it
+   * as an ephemeral socket event. Audio is returned as base64 — not saved to disk.
+   */
+  async function generateStatusVoiceAlert(
+    incident_id: string,
+    status: IncidentStatus
+  ): Promise<void> {
+    if (!isElevenLabsConfigured()) return;
+    try {
+      const text = buildStatusVoiceScript(status, incident_id);
+      log.info("[voice] generating status alert", { incident_id, status, text });
+      const buf = await synthesizeIncidentSpeech(text);
+      const audio_base64 = buf.toString("base64");
+      // Frontend listens for this event and auto-plays the audio
+      io.emit("voice:status_alert", { incident_id, status, audio_base64 });
+      log.info("[voice] status alert emitted via socket", { incident_id, status });
+    } catch (e) {
+      log.warn("[voice] status alert failed — incident card still works", {
+        incident_id,
+        status,
+        err: e instanceof Error ? e.message : e,
+      });
+    }
+  }
+
   function shouldIgnoreForPolicy(d: DetectionEvent): IngestDetectionResult | null {
     const isLegacy = d.safety === undefined;
     const treatAsDanger = isLegacy || d.safety === "danger";
@@ -85,13 +111,32 @@ export function createIncidentService(io: IoServer) {
     return null;
   }
 
+  async function saveClip(incidentId: string, clipBase64: string): Promise<string> {
+    await mkdir(clipsPublicDir, { recursive: true });
+    const filename = `${incidentId}.mp4`;
+    const buf = Buffer.from(clipBase64, "base64");
+    await writeFile(join(clipsPublicDir, filename), buf);
+    log.info("Danger clip saved", { incident_id: incidentId, bytes: buf.length });
+    return `/clips/${filename}`;
+  }
+
   /**
    * Normalizes policy, dedupes by camera + type within a window, then creates or updates.
    */
   async function ingestDetection(
     d: DetectionEvent,
-    attempt = 0
+    attempt = 0,
+    clipBase64?: string
   ): Promise<IngestDetectionResult> {
+    log.info("[detection received]", {
+      camera_id: d.camera_id,
+      event_type: d.event_type,
+      safety: d.safety,
+      confidence: d.confidence,
+      severity_hint: d.severity_hint,
+      reason: d.reason?.slice(0, 80) || "(none)",
+    });
+
     const ignored = shouldIgnoreForPolicy(d);
     if (ignored) return ignored;
 
@@ -125,22 +170,49 @@ export function createIncidentService(io: IoServer) {
       const occurrence_count =
         (Number.isFinite(prevOcc) && prevOcc > 0 ? prevOcc : 1) + 1;
 
+      const existingIncidentId = String(existing.incident_id);
+      let mergedClipUrl: string | undefined;
+      if (clipBase64 && !((existing as { clip_url?: string }).clip_url)) {
+        try {
+          mergedClipUrl = await saveClip(existingIncidentId, clipBase64);
+        } catch (e) {
+          log.warn("Failed to save merged clip", {
+            incident_id: existingIncidentId,
+            err: e instanceof Error ? e.message : e,
+          });
+        }
+      }
+
+      // Merge reason: keep best non-empty reason from either detection
+      const prevReason = String((existing as { reason?: unknown }).reason ?? "");
+      const nextReason = d.reason?.trim() || prevReason;
+
+      const updateFields: Record<string, unknown> = {
+        confidence: newConfidence,
+        severity: fields.severity,
+        summary: nextSummary || fields.summary,
+        reason: nextReason,
+        occurrence_count,
+        timestamp: d.timestamp,
+        event_type: fields.event_type,
+        recommended_responders: fields.recommended_responders,
+        recommended_destination: fields.recommended_destination,
+        eta_minutes: fields.eta_minutes,
+        backup_destination: fields.backup_destination,
+        destination_reason: fields.destination_reason ?? "",
+        location: fields.location,
+        primary_responder: fields.primary_responder ?? "",
+        secondary_responder: fields.secondary_responder ?? "",
+        recommendation_reason: fields.recommendation_reason ?? "",
+      };
+      if (d.motion_score !== undefined) {
+        updateFields.motion_score = d.motion_score;
+      }
+      if (mergedClipUrl) updateFields.clip_url = mergedClipUrl;
+
       const updated = await Incident.findOneAndUpdate(
         { incident_id: existing.incident_id },
-        {
-          confidence: newConfidence,
-          severity: fields.severity,
-          summary: nextSummary || fields.summary,
-          occurrence_count,
-          timestamp: d.timestamp,
-          event_type: fields.event_type,
-          recommended_responders: fields.recommended_responders,
-          recommended_destination: fields.recommended_destination,
-          eta_minutes: fields.eta_minutes,
-          backup_destination: fields.backup_destination,
-          hospital_reason: fields.hospital_reason,
-          location: fields.location,
-        },
+        updateFields,
         { new: true }
       ).exec();
 
@@ -163,10 +235,32 @@ export function createIncidentService(io: IoServer) {
     }
 
     const incident_id = await nextIncidentId();
+
+    let clip_url = "";
+    if (clipBase64) {
+      try {
+        clip_url = await saveClip(incident_id, clipBase64);
+      } catch (e) {
+        log.warn("Failed to save danger clip", {
+          incident_id,
+          err: e instanceof Error ? e.message : e,
+        });
+      }
+    }
+
+    log.info("[detection→card] incident created", {
+      incident_id,
+      event_type: base.event_type,
+      severity: base.severity,
+      confidence: base.confidence,
+      reason: base.reason?.slice(0, 80) || "(none)",
+    });
+
     const doc = await Incident.create({
       incident_id,
       type: base.type,
       summary: base.summary,
+      reason: base.reason ?? "",
       timestamp: base.timestamp,
       occurrence_count: 1,
       severity: base.severity,
@@ -176,12 +270,17 @@ export function createIncidentService(io: IoServer) {
       recommended_destination: base.recommended_destination,
       eta_minutes: base.eta_minutes,
       voice_alert_url: "",
+      clip_url,
       source: base.source,
       camera_id: base.camera_id,
       location: base.location,
       backup_destination: base.backup_destination,
-      hospital_reason: base.hospital_reason,
+      destination_reason: base.destination_reason ?? "",
       event_type: base.event_type,
+      motion_score: base.motion_score,
+      primary_responder: base.primary_responder ?? "",
+      secondary_responder: base.secondary_responder ?? "",
+      recommendation_reason: base.recommendation_reason ?? "",
     });
 
     const card = toCard(doc);
@@ -220,6 +319,8 @@ export function createIncidentService(io: IoServer) {
       incident_id: string,
       status: IncidentStatus
     ): Promise<IncidentCard | null> {
+      log.info("[review] backend status update received", { incident_id, status });
+
       const doc = await Incident.findOneAndUpdate(
         { incident_id },
         { status },
@@ -229,6 +330,12 @@ export function createIncidentService(io: IoServer) {
       const card = toCard(doc);
       io.emit("incident:updated", card);
       await emitList();
+
+      log.info("[review] status updated + socket emitted", { incident_id, status });
+
+      // Fire-and-forget: generate spoken status-change alert (non-blocking)
+      void generateStatusVoiceAlert(incident_id, status);
+
       return card;
     },
 

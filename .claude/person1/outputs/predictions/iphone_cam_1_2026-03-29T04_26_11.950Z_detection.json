@@ -1,0 +1,81 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T04:26:11.950Z",
+  "event_type": "possible_fight",
+  "confidence": 0.779,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 3,
+    "motion_intensity": 60.56,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 3
+  },
+  "summary": "[MEDIUM] Possible Fight — confidence 82%\n  • high motion detected (motion=60.6/100, score=1.00)\n  • 3 people detected\n  • CV: People bounding boxes overlap with motion (motion=60.6) (posture_score=0.82)\n  • Gemini: \"Three people are present, with one appearing to engage in conversation while the others are seated calmly.\" (gemini_score=0.00)\n  • → final_score=0.646  class=MEDIUM",
+  "severity": "medium",
+  "is_danger": true,
+  "final_class": "MEDIUM",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.82,
+    "gemini_score": 0,
+    "final_score": 0.646,
+    "strategy_a": "MEDIUM",
+    "strategy_b": "MEDIUM",
+    "final_class": "MEDIUM"
+  },
+  "reason_chain": [
+    "high motion detected (motion=60.6/100, score=1.00)",
+    "3 people detected",
+    "CV: People bounding boxes overlap with motion (motion=60.6) (posture_score=0.82)",
+    "Gemini: \"Three people are present, with one appearing to engage in conversation while the others are seated calmly.\" (gemini_score=0.00)",
+    "→ final_score=0.646  class=MEDIUM"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "Three people are present, with one appearing to engage in conversation while the others are seated calmly.",
+    "reason": "The individuals are not exhibiting signs of distress or aggression, indicating a normal social interaction.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "Three people are present, with one appearing to engage in conversation while the others are seated calmly. — The individuals are not exhibiting signs of distress or aggression, indicating a normal social interaction.",
+  "keyword_labels": [
+    {
+      "keyword": "distress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "aggress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "normal",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "calm",
+      "delta": -0.15,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": 0.15,
+  "raw_confidence": 0.82,
+  "smoother": {
+    "frame_count": 54,
+    "window_size": 4,
+    "avg_confidence": 0.779,
+    "raw_confidence": 0.82,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "fight",
+    "cooldown_remaining_s": 15.2,
+    "alert_allowed": false,
+    "suppressed_reason": "cooldown_fight_15s"
+  }
+}

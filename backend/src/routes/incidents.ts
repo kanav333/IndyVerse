@@ -6,6 +6,7 @@ const STATUSES: IncidentStatus[] = [
   "awaiting_review",
   "confirmed",
   "false_positive",
+  "escalated",
   "closed",
 ];
 

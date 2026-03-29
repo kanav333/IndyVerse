@@ -24,19 +24,28 @@ const incidentSchema = new mongoose.Schema(
     confidence: { type: Number, required: true },
     status: {
       type: String,
-      enum: ["awaiting_review", "confirmed", "false_positive", "closed"],
+      enum: ["awaiting_review", "confirmed", "false_positive", "escalated", "closed"],
       default: "awaiting_review",
     },
     recommended_responders: { type: [String], default: [] },
     recommended_destination: { type: String, required: true },
     eta_minutes: { type: Number, required: true },
     voice_alert_url: { type: String, default: "" },
+    clip_url: { type: String, default: "" },
     source: { type: String, default: "rules" },
     camera_id: { type: String },
     location: locationSchema,
     backup_destination: { type: String },
-    hospital_reason: { type: String },
+    destination_reason: { type: String, default: "" },
     event_type: { type: String },
+    /** AI-generated plain-English reason why this detection was flagged */
+    reason: { type: String, default: "" },
+    /** Motion intensity 0–1 from ML fusion engine */
+    motion_score: { type: Number },
+    /** Multi-agency responder recommendation */
+    primary_responder: { type: String, default: "" },
+    secondary_responder: { type: String, default: "" },
+    recommendation_reason: { type: String, default: "" },
   },
   {
     timestamps: true,

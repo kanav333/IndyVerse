@@ -289,7 +289,7 @@ def analyze_with_gemini(frame_path: str, scene_context: dict) -> Optional[dict]:
 
     try:
         genai.configure(api_key=api_key)
-        model = genai.GenerativeModel("gemini-flash-latest")
+        model = genai.GenerativeModel("gemini-1.5-flash")
 
         # Build a context line to help Gemini
         num_people = scene_context.get("num_people", "unknown")

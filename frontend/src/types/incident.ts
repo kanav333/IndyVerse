@@ -5,6 +5,7 @@ export type IncidentStatus =
   | "awaiting_review"
   | "confirmed"
   | "false_positive"
+  | "escalated"
   | "closed";
 
 export interface IncidentLocation {
@@ -28,16 +29,25 @@ export interface IncidentCard {
   timestamp?: string;
   location?: IncidentLocation;
   backup_destination?: string;
-  hospital_reason?: string;
+  destination_reason?: string;
   event_type?: string;
   occurrence_count?: number;
+  clip_url?: string;
   created_at?: string;
   updated_at?: string;
+  /** AI-generated plain-English reason why this was flagged */
+  reason?: string;
+  /** Motion intensity 0–1 from ML fusion engine */
+  motion_score?: number;
+  /** Multi-agency responder recommendation */
+  primary_responder?: string;
+  secondary_responder?: string;
+  recommendation_reason?: string;
 }
 
 export type UiSeverity = "critical" | "high" | "medium" | "low";
 
-export type UiStatus = "active" | "responding" | "resolved" | "false-positive";
+export type UiStatus = "active" | "responding" | "resolved" | "false-positive" | "escalated";
 
 export interface DashboardIncident {
   id: string;
@@ -50,12 +60,22 @@ export interface DashboardIncident {
   location: string;
   locationDetail: string;
   summary: string;
+  /** AI-generated plain-English explanation of why this was flagged */
+  reason: string;
   evidence: string[];
   timeline: { time: Date; event: string }[];
   recommendedResponders: string[];
   recommendedDestination: string;
+  backupDestination: string;
   etaMinutes: number;
-  rationale: string;
+  destinationReason: string;
   voiceAlertUrl: string;
+  clipUrl?: string;
   cameraId?: string;
+  /** Motion intensity 0–1 from ML fusion engine */
+  motionScore?: number;
+  /** Multi-agency responder recommendation */
+  primaryResponder: string;
+  secondaryResponder: string;
+  recommendationReason: string;
 }

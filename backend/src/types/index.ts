@@ -32,6 +32,12 @@ export interface DetectionEvent {
   /** Person 1 only */
   safety?: "safe" | "danger";
   summary?: string;
+  /** AI-generated plain-English explanation of why this was flagged */
+  reason?: string;
+  /** ML-provided severity hint (overrides rule-based severity when present) */
+  severity_hint?: string;
+  /** Normalised motion intensity 0–1 from fusion engine */
+  motion_score?: number;
 }
 
 /** Incident types (CLAUDE.md §9) + Person 1 event strings stored as `type` */
@@ -52,6 +58,7 @@ export type IncidentStatus =
   | "awaiting_review"
   | "confirmed"
   | "false_positive"
+  | "escalated"
   | "closed";
 
 export type ResponderTag = "EMS" | "Police" | "Fire" | "Monitor only";
@@ -75,12 +82,23 @@ export interface IncidentCard {
   timestamp?: string;
   location?: DetectionLocation;
   backup_destination?: string;
-  hospital_reason?: string;
+  /** Plain-English explanation of why this destination was chosen */
+  destination_reason?: string;
   event_type?: DetectionEventType | string;
   /** Deduped detections merged into one card */
   occurrence_count?: number;
+  /** MP4 danger clip URL (relative, e.g. /clips/INC-007.mp4) */
+  clip_url?: string;
   created_at?: string;
   updated_at?: string;
+  /** AI-generated plain-English reason why this was flagged */
+  reason?: string;
+  /** Motion intensity 0–1 from ML fusion engine */
+  motion_score?: number;
+  /** Multi-agency responder recommendation */
+  primary_responder?: string;
+  secondary_responder?: string;
+  recommendation_reason?: string;
 }
 
 /** Result when a detection is accepted but no incident row is created */

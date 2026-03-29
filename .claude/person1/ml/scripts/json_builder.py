@@ -84,7 +84,7 @@ def build_output(fused: dict) -> dict:
     }
 
 
-def print_detection(output: dict, *, label: str = "DETECTION") -> None:
+def print_detection(output: dict, *, label: str = "DETECTION", alert_allowed: bool = True) -> None:
     """
     Pretty-print the Hour 9 JSON output to stderr so it appears in the
     terminal log without interfering with the stdout stream the Node
@@ -92,8 +92,9 @@ def print_detection(output: dict, *, label: str = "DETECTION") -> None:
 
     Parameters
     ----------
-    output : dict  — Hour 9 contract dict (from build_output)
-    label  : str   — optional header label shown above the block
+    output        : dict — Hour 9 contract dict (from build_output)
+    label         : str  — optional header label shown above the block
+    alert_allowed : bool — when False, marks output as suppressed by smoother
     """
     border = "─" * 64
     severity  = output.get("severity", "low").upper()
@@ -105,16 +106,17 @@ def print_detection(output: dict, *, label: str = "DETECTION") -> None:
     summary   = output.get("gemini_summary", "")
     reason    = output.get("reason", "")
 
+    suppressed_tag = "  [smoother: suppressed]" if not alert_allowed else ""
+
     lines = [
         f"\n{border}",
-        f"  [{label}]  {severity} — {event}",
+        f"  [{label}]  {severity} — {event}{suppressed_tag}",
         f"  camera    : {cam}",
         f"  timestamp : {ts}",
         f"  confidence: {conf:.2f}   motion_score: {motion:.3f}",
         f"  reason    : {reason}",
     ]
     if summary:
-        # Wrap long summaries at ~60 chars
         wrapped = _wrap(summary, width=60, indent="              ")
         lines.append(f"  gemini    : {wrapped}")
     lines.append(border)

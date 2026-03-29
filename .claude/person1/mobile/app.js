@@ -11,7 +11,9 @@ function isTunnelHostname(host) {
     h.includes("ngrok") ||
     h.endsWith(".loca.lt") ||
     h.includes("trycloudflare") ||
-    h.includes("localhost.run")
+    h.includes("localhost.run") ||
+    h.includes("serveo.net") ||
+    h.includes("pagekite.me")
   );
 }
 
@@ -20,20 +22,22 @@ function resolveBackendUrl() {
   const fromQuery = params.get("api");
   if (fromQuery) return fromQuery.replace(/\/$/, "");
 
-  const proto = window.location.protocol;
-  const port = window.location.port;
-  const host = window.location.hostname || "";
+  const { protocol, hostname, port, origin } = window.location;
+  const host = hostname || "";
 
-  if ((proto === "http:" || proto === "https:") && host) {
-    if (isTunnelHostname(host)) {
-      return window.location.origin.replace(/\/$/, "");
-    }
-    if (port === String(BACKEND_PORT)) {
-      return window.location.origin.replace(/\/$/, "");
-    }
+  if (protocol === "https:" && host && (!port || port === "443")) {
+    return origin.replace(/\/$/, "");
   }
 
-  if (host && host.length > 0) {
+  if (protocol === "http:" && host && isTunnelHostname(host)) {
+    return origin.replace(/\/$/, "");
+  }
+
+  if (port === String(BACKEND_PORT)) {
+    return origin.replace(/\/$/, "");
+  }
+
+  if (host) {
     return `http://${host}:${BACKEND_PORT}`;
   }
   return `http://127.0.0.1:${BACKEND_PORT}`;
@@ -51,6 +55,105 @@ function fetchExtraHeaders(extra) {
 const BACKEND_URL = resolveBackendUrl();
 const FRAME_INTERVAL_MS = 500;
 const CAMERA_ID = "iphone_cam_1";
+const CLIP_RATE_LIMIT_MS = 10_000;
+
+/** WebSocket URL for danger notifications (same host as API). */
+function backendWsConnectUrl() {
+  const base = BACKEND_URL.replace(/\/$/, "");
+  const u = new URL(base);
+  u.protocol = u.protocol === "https:" ? "wss:" : "ws:";
+  u.pathname = "/ws";
+  u.searchParams.set("camera_id", CAMERA_ID);
+  return u.toString();
+}
+
+/**
+ * Rolling ~10s buffer of 1s MediaRecorder chunks; smooth clip on danger events.
+ * Non-fatal if unsupported (JPEG + server FFmpeg fallback still work).
+ */
+class SmoothVideoRecorder {
+  constructor(mediaStream) {
+    /** @type {MediaStream} */
+    this.mediaStream = mediaStream;
+    /** @type {{ t: number, blob: Blob }[]} */
+    this.chunks = [];
+    this.maxChunks = 10;
+    /** @type {MediaRecorder | null} */
+    this.recorder = null;
+    /** @type {string} */
+    this.mimeType = "";
+  }
+
+  static pickMimeType() {
+    if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) {
+      return "";
+    }
+    const candidates = [
+      'video/mp4;codecs="avc1.42E01E"',
+      "video/mp4",
+      "video/webm;codecs=h264",
+      "video/webm;codecs=vp9",
+      "video/webm;codecs=vp8",
+      "video/webm",
+    ];
+    return candidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+  }
+
+  start() {
+    this.mimeType = SmoothVideoRecorder.pickMimeType();
+    if (!this.mimeType) return false;
+    try {
+      this.recorder = new MediaRecorder(this.mediaStream, {
+        mimeType: this.mimeType,
+        videoBitsPerSecond: 2_500_000,
+      });
+    } catch (e) {
+      console.warn("SmoothVideoRecorder: MediaRecorder ctor failed", e);
+      return false;
+    }
+    this.recorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) {
+        this.chunks.push({ t: Date.now(), blob: e.data });
+        while (this.chunks.length > this.maxChunks) this.chunks.shift();
+      }
+    };
+    try {
+      this.recorder.start(1000);
+    } catch (e) {
+      console.warn("SmoothVideoRecorder: start failed", e);
+      this.recorder = null;
+      return false;
+    }
+    console.log("Smooth video recorder started:", this.mimeType);
+    return true;
+  }
+
+  stop() {
+    if (this.recorder && this.recorder.state !== "inactive") {
+      try {
+        this.recorder.stop();
+      } catch (_) {
+        /* ignore */
+      }
+    }
+    this.recorder = null;
+    this.chunks = [];
+    this.mimeType = "";
+  }
+
+  /**
+   * @param {number} durationSec target length (~5s via five 1s chunks)
+   * @returns {Promise<Blob | null>}
+   */
+  async getRecentClip(durationSec) {
+    const n = Math.min(10, Math.max(1, Math.ceil(Number(durationSec) || 5)));
+    if (this.chunks.length === 0) return null;
+    const slice = this.chunks.slice(-n);
+    const parts = slice.map((c) => c.blob);
+    const baseType = (this.mimeType || "video/webm").split(";")[0].trim();
+    return new Blob(parts, { type: baseType || "video/webm" });
+  }
+}
 
 const preview = document.getElementById("preview");
 const canvas = document.getElementById("capture");
@@ -62,11 +165,15 @@ const btnStop = document.getElementById("btnStop");
 
 if (apiHintEl) {
   apiHintEl.style.whiteSpace = "pre-line";
+  const tunnel =
+    /ngrok|trycloudflare|loca\.lt/i.test(window.location.hostname || "") ||
+    window.location.protocol === "https:";
   apiHintEl.textContent = [
     `API: ${BACKEND_URL}`,
-    "LAN: open http://<Mac-IP>:3002/ (same server serves this page + API) or :3333 + API on :3002.",
-    "If LAN times out: use ngrok — run ngrok http 3002 on Mac, open the https ngrok URL in Safari on iPhone.",
-    "If requests time out: same Wi‑Fi, Firewall off, Local Network → Safari ON.",
+    tunnel
+      ? "JPEG mode (works through ngrok). WebRTC needs LAN — open http://192.168.x.x:3002 or use ?mode=webrtc on LAN only."
+      : "LAN: WebRTC mode when opened over http://<Mac-IP>:3002/.",
+    "Tap Start — iOS must show the camera prompt (use Safari).",
   ].join("\n");
 }
 
@@ -76,6 +183,12 @@ let stream = null;
 let sendTimer = null;
 /** @type {boolean} */
 let posting = false;
+/** @type {SmoothVideoRecorder | null} */
+let smoothRecorder = null;
+/** @type {WebSocket | null} */
+let dangerWs = null;
+/** @type {number} */
+let lastClipSentAt = 0;
 
 function setStatus(state, message) {
   statusEl.dataset.state = state;
@@ -95,60 +208,72 @@ function blobToBase64(blob) {
   });
 }
 
-const FETCH_TIMEOUT_MS = 25000;
+const HEALTH_TIMEOUT_MS = 8000;
 
-async function pingBackend() {
+function pingBackend() {
   const base = BACKEND_URL.replace(/\/$/, "");
   const url = `${base}/health?t=${Date.now()}`;
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
-  try {
-    const res = await fetch(url, {
-      method: "GET",
-      cache: "no-store",
-      signal: ctrl.signal,
-      headers: fetchExtraHeaders({}),
+  const timer = setTimeout(() => ctrl.abort(), HEALTH_TIMEOUT_MS);
+  return fetch(url, {
+    method: "GET",
+    cache: "no-store",
+    signal: ctrl.signal,
+    headers: fetchExtraHeaders({}),
+    mode: "cors",
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error(`health ${res.status}`);
+    })
+    .finally(() => {
+      clearTimeout(timer);
     });
-    if (!res.ok) throw new Error(`health ${res.status}`);
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
-async function ensureCamera() {
-  if (stream && stream.active) return;
-
-  const constraints = {
-    video: {
-      facingMode: { ideal: "environment" },
-      width: { ideal: 1280 },
-      height: { ideal: 720 },
-    },
-    audio: false,
-  };
-
-  try {
-    stream = await navigator.mediaDevices.getUserMedia(constraints);
-  } catch {
-    stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-  }
-
-  preview.srcObject = stream;
-  preview.muted = true;
-  preview.setAttribute("playsinline", "");
-  preview.setAttribute("webkit-playsinline", "");
-  await new Promise((resolve, reject) => {
-    preview.onloadedmetadata = () => {
+function waitPreviewReady() {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
       preview.play().then(resolve).catch(reject);
     };
+    if (preview.readyState >= 1) {
+      finish();
+    } else {
+      preview.onloadedmetadata = () => finish();
+      setTimeout(() => {
+        if (settled) return;
+        if (preview.readyState >= 1) finish();
+        else reject(new Error("camera preview timeout"));
+      }, 12000);
+    }
   });
+}
 
-  const w = preview.videoWidth;
-  const h = preview.videoHeight;
-  if (w && h) {
-    canvas.width = w;
-    canvas.height = h;
+function explainCamError(err) {
+  const name = err && typeof err === "object" && "name" in err ? String(err.name) : "";
+  if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+    return "Camera blocked — Settings → Safari → Camera, or Privacy → Camera → Safari.";
   }
+  if (name === "NotFoundError") return "No camera on this device.";
+  if (name === "NotReadableError") return "Camera in use — close other apps.";
+  if (name === "SecurityError" || name === "NotSupportedError") {
+    return "Use Safari over https:// (ngrok) — getUserMedia may block plain http:// on LAN.";
+  }
+  return err instanceof Error ? err.message : "Camera failed";
+}
+
+function releaseCamera() {
+  if (stream) {
+    try {
+      stream.getTracks().forEach((t) => t.stop());
+    } catch (_) {
+      /* ignore */
+    }
+    stream = null;
+  }
+  preview.srcObject = null;
 }
 
 function grabJpegBlob() {
@@ -178,6 +303,79 @@ function stopIntervalOnly() {
   }
   btnStart.disabled = false;
   btnStop.disabled = true;
+}
+
+function disconnectDangerWebSocket() {
+  if (dangerWs) {
+    try {
+      dangerWs.close();
+    } catch (_) {
+      /* ignore */
+    }
+    dangerWs = null;
+  }
+}
+
+function connectDangerWebSocket() {
+  disconnectDangerWebSocket();
+  try {
+    dangerWs = new WebSocket(backendWsConnectUrl());
+    dangerWs.onmessage = (ev) => {
+      let data;
+      try {
+        data = JSON.parse(ev.data);
+      } catch {
+        return;
+      }
+      if (data.type !== "danger_detected") return;
+      if (Date.now() - lastClipSentAt < CLIP_RATE_LIMIT_MS) return;
+      if (!smoothRecorder) return;
+      void (async () => {
+        try {
+          const blob = await smoothRecorder.getRecentClip(5);
+          if (!blob || blob.size < 64) return;
+          lastClipSentAt = Date.now();
+          await sendVideoClip(blob, smoothRecorder.mimeType || "video/webm");
+        } catch (e) {
+          console.warn("danger clip upload failed", e);
+        }
+      })();
+    };
+    dangerWs.onerror = () => {
+      console.warn("Danger WebSocket error (non-fatal)");
+    };
+  } catch (e) {
+    console.warn("Danger WebSocket connect failed (non-fatal)", e);
+  }
+}
+
+async function sendVideoClip(blob, codecHint) {
+  const ts = new Date().toISOString();
+  const url = `${BACKEND_URL.replace(/\/$/, "")}/api/clip`;
+  const video_base64 = await blobToBase64(blob);
+  const res = await fetch(url, {
+    method: "POST",
+    headers: fetchExtraHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify({
+      camera_id: CAMERA_ID,
+      timestamp: ts,
+      codec: codecHint || "",
+      video_base64,
+    }),
+  });
+  if (res.status === 413) {
+    console.warn("Clip rejected: too large");
+    return;
+  }
+  if (res.status === 429) {
+    console.warn("Clip rate-limited");
+    return;
+  }
+  if (!res.ok) {
+    const t = await res.text().catch(() => "");
+    throw new Error(`clip HTTP ${res.status} ${t.slice(0, 120)}`);
+  }
+  console.log("Video clip sent successfully");
 }
 
 async function postFrame() {
@@ -230,33 +428,78 @@ function stopSending() {
   setStatus("connected", "Connected");
 }
 
-btnStart.addEventListener("click", async () => {
-  try {
-    setStatus("sending", "Checking API…");
-    await pingBackend();
-    setStatus("connected", "Connected");
-  } catch (e) {
-    console.error(e);
-    setStatus(
-      "failed",
-      "API unreachable (timeout) — see hint below · try opening " + BACKEND_URL + "/health in Safari"
-    );
-    return;
-  }
+/**
+ * iOS Safari: getUserMedia must be triggered synchronously in the click handler — no `async`
+ * handler and no `await` before getUserMedia, or the permission prompt never appears.
+ */
+btnStart.addEventListener(
+  "click",
+  () => {
+    if (btnStart.disabled) return;
 
-  try {
-    await ensureCamera();
-    setStatus("connected", "Connected");
-  } catch (e) {
-    console.error(e);
-    setStatus("failed", "Failed");
-    return;
-  }
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+      setStatus("failed", "Camera unavailable — open this page in Safari (not in-app browser).");
+      return;
+    }
 
-  startSending();
-});
+    btnStart.disabled = true;
+    btnStop.disabled = true;
+    setStatus("sending", "Allow camera…");
+
+    const constraints = {
+      video: {
+        facingMode: { ideal: "environment" },
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
+      },
+      audio: false,
+    };
+
+    navigator.mediaDevices
+      .getUserMedia(constraints)
+      .catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: false }))
+      .then((s) => {
+        stream = s;
+        preview.srcObject = stream;
+        preview.muted = true;
+        preview.setAttribute("playsinline", "");
+        preview.setAttribute("webkit-playsinline", "");
+        return waitPreviewReady();
+      })
+      .then(() => {
+        const w = preview.videoWidth;
+        const h = preview.videoHeight;
+        if (w && h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        setStatus("sending", "Checking API…");
+        return pingBackend();
+      })
+      .then(() => {
+        smoothRecorder = new SmoothVideoRecorder(stream);
+        if (!smoothRecorder.start()) {
+          smoothRecorder = null;
+        }
+        connectDangerWebSocket();
+        setStatus("connected", "Connected");
+        startSending();
+      })
+      .catch((e) => {
+        console.error(e);
+        releaseCamera();
+        setStatus("failed", explainCamError(e));
+        btnStart.disabled = false;
+        btnStop.disabled = true;
+      });
+  }
+);
 
 btnStop.addEventListener("click", () => {
+  if (smoothRecorder) {
+    smoothRecorder.stop();
+    smoothRecorder = null;
+  }
+  disconnectDangerWebSocket();
   stopSending();
 });
-

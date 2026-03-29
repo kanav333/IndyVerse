@@ -15,7 +15,9 @@ export function detectionsRouter(service: IncidentService) {
   r.post("/detections", async (req, res, next) => {
     try {
       const detection = parseDetectionEvent(req.body);
-      const result = await service.ingestDetection(detection);
+      const clipBase64 =
+        typeof req.body?.clip_base64 === "string" ? req.body.clip_base64 : undefined;
+      const result = await service.ingestDetection(detection, 0, clipBase64);
       if ("ignored" in result && result.ignored) {
         res.status(200).json(result);
         return;

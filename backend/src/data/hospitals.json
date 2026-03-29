@@ -1,34 +1,82 @@
 [
   {
     "name": "Eskenazi Hospital Emergency Department",
+    "short_name": "Eskenazi ER",
     "type": "trauma_er",
     "trauma_level": 1,
     "accepts_emergency": true,
+    "capabilities": ["trauma", "cardiac", "neuro", "burn"],
     "lat": 39.7777,
     "lng": -86.1831
   },
   {
     "name": "IU Health Methodist Hospital ER",
+    "short_name": "IU Methodist ER",
     "type": "general_er",
     "trauma_level": 2,
     "accepts_emergency": true,
+    "capabilities": ["cardiac", "stroke", "general_emergency"],
     "lat": 39.7767,
     "lng": -86.1456
   },
   {
+    "name": "IU Health University Hospital Emergency",
+    "short_name": "IU University ER",
+    "type": "trauma_er",
+    "trauma_level": 1,
+    "accepts_emergency": true,
+    "capabilities": ["trauma", "cardiac", "neuro", "surgery"],
+    "lat": 39.7742,
+    "lng": -86.1820
+  },
+  {
     "name": "Riley Hospital for Children Emergency",
+    "short_name": "Riley Pediatric ER",
     "type": "pediatric_er",
     "trauma_level": 1,
     "accepts_emergency": true,
+    "capabilities": ["pediatric_trauma", "pediatric_cardiac"],
     "lat": 39.7742,
     "lng": -86.1847
   },
   {
+    "name": "St. Vincent Indianapolis Hospital ER",
+    "short_name": "St. Vincent ER",
+    "type": "general_er",
+    "trauma_level": 2,
+    "accepts_emergency": true,
+    "capabilities": ["cardiac", "stroke", "general_emergency", "psychiatric"],
+    "lat": 39.8290,
+    "lng": -86.1749
+  },
+  {
+    "name": "Community East Hospital Emergency",
+    "short_name": "Community East ER",
+    "type": "general_er",
+    "trauma_level": 3,
+    "accepts_emergency": true,
+    "capabilities": ["general_emergency", "orthopedic"],
+    "lat": 39.7738,
+    "lng": -86.0571
+  },
+  {
+    "name": "Ascension St. Vincent Fishers ER",
+    "short_name": "St. Vincent Fishers",
+    "type": "general_er",
+    "trauma_level": 3,
+    "accepts_emergency": true,
+    "capabilities": ["general_emergency", "cardiac"],
+    "lat": 39.9567,
+    "lng": -86.0136
+  },
+  {
     "name": "Community Fairbanks Immediate Care Center",
+    "short_name": "Fairbanks Urgent Care",
     "type": "urgent_care",
     "trauma_level": null,
     "accepts_emergency": false,
-    "lat": 39.791,
-    "lng": -86.17
+    "capabilities": ["minor_injuries", "illness"],
+    "lat": 39.7910,
+    "lng": -86.1700
   }
 ]

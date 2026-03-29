@@ -54,6 +54,11 @@ export const statusStyles: Record<
     text: "text-muted-foreground",
     label: "FALSE POSITIVE",
   },
+  escalated: {
+    bg: "bg-severity-critical/20",
+    text: "text-severity-critical",
+    label: "ESCALATED",
+  },
 };
 
 export function formatTime(d: Date) {

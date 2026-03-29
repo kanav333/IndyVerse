@@ -15,8 +15,11 @@ person1/
 
 ## Mobile
 
-- Open `mobile/index.html` via a static server (or integrate into the main Vite app later).
-- `app.js` — camera preview; add frame interval + socket/HTTP to team backend.
+- Serve the page from Person1: **`node server.js`** then open **`http://<Mac-LAN-IP>:3002/`** or your **ngrok `https://…`** URL — not `file://`.
+- **`index.html` chooses the pipeline automatically:** **`https://` (including ngrok) or known tunnel hostnames** → **`app.js`** (JPEG frames over `POST /api/frame`). **Plain `http://` on a private LAN IP** → **`main.bundle.mjs`** (WebRTC). Ngrok only tunnels HTTP; it cannot forward WebRTC UDP to mediasoup, so **JPEG mode is required for ngrok demos**. Override: `?mode=jpeg` or `?mode=webrtc`.
+- After editing `mobile/main.mjs`, rebuild: `cd .claude/person1/backend && npm run build:mobile`.
+- **iPhone camera:** Start requests camera **before** the health check so Safari keeps a valid user gesture.
+- `main.mjs` / `main.bundle.mjs` — WebRTC; `app.js` — JPEG streaming.
 
 ## Backend
 
@@ -58,3 +61,13 @@ person1/
 ```bash
 cd person1/backend && node server.js
 ```
+
+## WebRTC live video (Option B)
+
+- **Person1** runs **mediasoup**: iPhone publishes one H.264 video track; the **dashboard** subscribes with `mediasoup-client` (see main app `VITE_PERSON1_URL`).
+- **Inference**: RTP is sampled to JPEG via **FFmpeg** (`frameSampler.js`) on the same producer, then the existing `cv_infer.py` pipeline runs (`runPipelineAfterSave`, no Socket.IO thumbnail relay).
+- **Env**: `MEDIASOUP_ANNOUNCED_IP` — set to your Mac **LAN IP** if autodetection is wrong for ICE (iPhone must reach this host). `USE_WEBRTC=0` disables mediasoup init (JPEG `POST /api/frame` still works via legacy `app.js` if you switch the script back).
+- **Mobile**: `mobile/index.html` loads `main.mjs` (WebRTC). Legacy JPEG mode: change the script to `app.js`.
+- **Dashboard**: set `VITE_PERSON1_URL` in `frontend/.env` to the **same base URL** the phone uses (no `:3002` on **HTTPS ngrok** — e.g. `VITE_PERSON1_URL=https://abc123.ngrok-free.app`). For LAN HTTP use `http://192.168.x.x:3002`.
+
+Requirements: **FFmpeg** on the Mac running Person1 (for frame sampling). Open UDP **40000–49999** (or `MEDIASOUP_RTC_MIN_PORT` / `MAX`) if the firewall blocks mediasoup.

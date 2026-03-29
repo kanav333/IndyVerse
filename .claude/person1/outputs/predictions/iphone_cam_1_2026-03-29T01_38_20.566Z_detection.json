@@ -1,0 +1,81 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T01:38:20.566Z",
+  "event_type": "help_seeking_behavior",
+  "confidence": 0.65,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 1,
+    "motion_intensity": 61.69,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 4
+  },
+  "summary": "[MEDIUM] Help Seeking Behavior — confidence 65%\n  • high motion detected (motion=61.7/100, score=1.00)\n  • 1 person detected\n  • CV: Single person with erratic high motion (motion=61.7) (posture_score=0.65)\n  • Gemini: \"A person is standing and holding a piece of clothing.\" (gemini_score=0.00)\n  • → final_score=0.595  class=MEDIUM",
+  "severity": "medium",
+  "is_danger": true,
+  "final_class": "MEDIUM",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.65,
+    "gemini_score": 0,
+    "final_score": 0.595,
+    "strategy_a": "MEDIUM",
+    "strategy_b": "MEDIUM",
+    "final_class": "MEDIUM"
+  },
+  "reason_chain": [
+    "high motion detected (motion=61.7/100, score=1.00)",
+    "1 person detected",
+    "CV: Single person with erratic high motion (motion=61.7) (posture_score=0.65)",
+    "Gemini: \"A person is standing and holding a piece of clothing.\" (gemini_score=0.00)",
+    "→ final_score=0.595  class=MEDIUM"
+  ],
+  "gemini_analysis": {
+    "is_danger": false,
+    "scene_description": "A person is standing and holding a piece of clothing.",
+    "reason": "The individual is engaged in a normal activity without signs of distress or danger.",
+    "severity": "low",
+    "recommended_responder": "None"
+  },
+  "gemini_scene_text": "A person is standing and holding a piece of clothing. — The individual is engaged in a normal activity without signs of distress or danger.",
+  "keyword_labels": [
+    {
+      "keyword": "distress",
+      "delta": 0.2,
+      "label": "danger"
+    },
+    {
+      "keyword": "danger",
+      "delta": 0.15,
+      "label": "danger"
+    },
+    {
+      "keyword": "standing",
+      "delta": -0.1,
+      "label": "safe"
+    },
+    {
+      "keyword": "normal",
+      "delta": -0.1,
+      "label": "safe"
+    }
+  ],
+  "keyword_score": 0.15,
+  "raw_confidence": 0.65,
+  "smoother": {
+    "frame_count": 44,
+    "window_size": 4,
+    "avg_confidence": 0.65,
+    "raw_confidence": 0.65,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "other",
+    "cooldown_remaining_s": 10.8,
+    "alert_allowed": false,
+    "suppressed_reason": "cooldown_other_11s"
+  }
+}

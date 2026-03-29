@@ -39,17 +39,17 @@ except ImportError as e:
     print(f"cv_infer: failed to import CVDetector: {e}", file=sys.stderr)
     _CV_AVAILABLE = False
 
-# ── Gemini Vision analyzer + keyword layer ───────────────────────
+# ── OpenAI Vision analyzer + keyword layer ────────────────────────
 try:
-    from gemini_analyzer import (
-        analyze_with_gemini,
+    from openai_analyzer import (
+        analyze_with_openai as analyze_with_gemini,   # alias keeps rest of pipeline unchanged
         parse_scene_keywords,
         score_from_keywords,
         get_event_hint_from_keywords,
     )
     _GEMINI_MODULE_AVAILABLE = True
 except ImportError as e:
-    print(f"cv_infer: failed to import gemini_analyzer: {e}", file=sys.stderr)
+    print(f"cv_infer: failed to import openai_analyzer: {e}", file=sys.stderr)
     _GEMINI_MODULE_AVAILABLE = False
 
 # ── Hour 8 Fusion Engine ─────────────────────────────────────────
@@ -229,7 +229,7 @@ def run_inference(frame_path, camera_id, timestamp):
 
     # ── Step 2: Gemini Vision (scene understanding) ──────────────
     gemini_key_set = bool(
-        os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        os.environ.get("OPENAI_API_KEY")
     )
 
     gemini_detection = None
@@ -242,7 +242,7 @@ def run_inference(frame_path, camera_id, timestamp):
             print("cv_infer: Gemini returned None — will use CV-only fusion", file=sys.stderr)
     else:
         if not gemini_key_set:
-            print("cv_infer: GEMINI_API_KEY not set — CV-only mode", file=sys.stderr)
+            print("cv_infer: OPENAI_API_KEY not set — CV-only mode", file=sys.stderr)
 
     # ── Step 3: Hour 8 Fusion Engine ─────────────────────────────
     if _FUSION_AVAILABLE and cv_classify_result is not None and scene is not None:

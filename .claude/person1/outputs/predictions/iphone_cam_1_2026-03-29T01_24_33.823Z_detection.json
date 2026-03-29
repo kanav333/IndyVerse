@@ -1,0 +1,50 @@
+{
+  "camera_id": "iphone_cam_1",
+  "timestamp": "2026-03-29T01:24:33.823Z",
+  "event_type": "possible_fight",
+  "confidence": 0.82,
+  "audio_distress": false,
+  "model_version": "fusion_v3_hour8",
+  "cv_analysis": {
+    "people_detected": 3,
+    "motion_intensity": 55.1,
+    "detection_method": "computer_vision",
+    "orientations": [],
+    "consecutive_danger_frames": 8
+  },
+  "summary": "[MEDIUM] Possible Fight — confidence 82%\n  • high motion detected (motion=55.1/100, score=1.00)\n  • 3 people detected\n  • CV: People bounding boxes overlap with motion (motion=55.1) (posture_score=0.82)\n  • Gemini: unavailable — CV-only mode\n  • → final_score=0.646  class=MEDIUM",
+  "severity": "medium",
+  "is_danger": true,
+  "final_class": "MEDIUM",
+  "fusion_scores": {
+    "motion_score": 1,
+    "posture_score": 0.82,
+    "gemini_score": 0,
+    "final_score": 0.646,
+    "strategy_a": "MEDIUM",
+    "strategy_b": "MEDIUM",
+    "final_class": "MEDIUM"
+  },
+  "reason_chain": [
+    "high motion detected (motion=55.1/100, score=1.00)",
+    "3 people detected",
+    "CV: People bounding boxes overlap with motion (motion=55.1) (posture_score=0.82)",
+    "Gemini: unavailable — CV-only mode",
+    "→ final_score=0.646  class=MEDIUM"
+  ],
+  "raw_confidence": 0.82,
+  "smoother": {
+    "frame_count": 21,
+    "window_size": 4,
+    "avg_confidence": 0.82,
+    "raw_confidence": 0.82,
+    "danger_frames": 4,
+    "majority_needed": 2,
+    "danger_majority": true,
+    "passes_threshold": true,
+    "cooldown_group": "fight",
+    "cooldown_remaining_s": 0,
+    "alert_allowed": true,
+    "suppressed_reason": null
+  }
+}

@@ -19,6 +19,8 @@ export function backendStatusToUi(status: string): UiStatus {
       return "responding";
     case "false_positive":
       return "false-positive";
+    case "escalated":
+      return "escalated";
     case "closed":
       return "resolved";
     default:
@@ -105,16 +107,23 @@ export function mapIncidentCard(card: IncidentCard): DashboardIncident {
     summary:
       card.summary?.trim() ||
       `${humanizeType(card.type)} detected${card.camera_id ? ` (${card.camera_id})` : ""}.`,
+    reason: card.reason?.trim() || "",
     evidence: buildEvidence(card),
     timeline: buildTimeline(card),
     recommendedResponders: responders.length ? responders : ["Monitor only"],
     recommendedDestination: card.recommended_destination || "TBD",
+    backupDestination: card.backup_destination?.trim() || "",
     etaMinutes: typeof card.eta_minutes === "number" ? card.eta_minutes : 0,
-    rationale:
-      card.hospital_reason?.trim() ||
-      "Routing follows severity, distance, and mocked hospital capacity (hackathon demo).",
+    destinationReason:
+      card.destination_reason?.trim() ||
+      "Routing based on severity, proximity, and mocked hospital capacity.",
     voiceAlertUrl: card.voice_alert_url?.trim() ?? "",
+    clipUrl: card.clip_url?.trim() || undefined,
     cameraId: card.camera_id,
+    motionScore: typeof card.motion_score === "number" ? card.motion_score : undefined,
+    primaryResponder: card.primary_responder?.trim() || "",
+    secondaryResponder: card.secondary_responder?.trim() || "",
+    recommendationReason: card.recommendation_reason?.trim() || "",
   };
 }
 
